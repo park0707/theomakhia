@@ -4,26 +4,22 @@ namespace SeedOfDivinity.Game.Scripts;
 
 /// <summary>
 /// 게임의 타이틀 및 메인 메뉴 화면을 담당하는 컨트롤러 스크립트입니다.
-/// 화면 중앙의 메뉴 버튼(새로하기, 이어하기, 옵션)과 마우스 호버 확대 애니메이션을 처리합니다.
+/// 배경 이미지, 상단 타이틀 로고 이미지, 하단 메뉴 버튼(새로하기, 이어하기, 옵션)을 제어합니다.
 /// </summary>
 public partial class MainMenu : Control
 {
-    [ExportGroup("1. 배경 및 텍스트 기본 설정")]
-    /// <summary>화면 전체를 채울 배경 색상입니다. (기본값: 검은색)</summary>
-    [Export]
-    public Color BackgroundColor { get; set; } = Colors.Black;
-
+    [ExportGroup("1. 메뉴 버튼 기본 설정")]
     /// <summary>메뉴 버튼 기본 글자 크기(px)입니다.</summary>
     [Export(PropertyHint.Range, "20,96,2")]
-    public int FontSize { get; set; } = 44;
+    public int FontSize { get; set; } = 42;
 
     /// <summary>메뉴 버튼 기본 글자 색상입니다.</summary>
     [Export]
-    public Color NormalFontColor { get; set; } = new Color(0.82f, 0.85f, 0.90f);
+    public Color NormalFontColor { get; set; } = new Color(0.92f, 0.94f, 0.98f);
 
-    /// <summary>마우스를 올렸을 때 강조할 글자 색상입니다.</summary>
+    /// <summary>마우스를 올렸을 때 강조할 글자 색상입니다. (신화적 황금빛)</summary>
     [Export]
-    public Color HoverFontColor { get; set; } = new Color(1.0f, 0.92f, 0.45f);
+    public Color HoverFontColor { get; set; } = new Color(1.0f, 0.88f, 0.42f);
 
     [ExportGroup("2. 마우스 호버 애니메이션")]
     /// <summary>마우스를 올렸을 때 글자가 커지는 확대 배율입니다. (1.15 = 15% 확대)</summary>
@@ -34,22 +30,15 @@ public partial class MainMenu : Control
     [Export(PropertyHint.Range, "0.05,0.5,0.01")]
     public float AnimationDuration { get; set; } = 0.14f;
 
-    private ColorRect? _backgroundRect;
     private Button? _btnNewGame;
     private Button? _btnContinue;
     private Button? _btnOptions;
 
     public override void _Ready()
     {
-        _backgroundRect = GetNodeOrNull<ColorRect>("Background");
-        _btnNewGame = GetNodeOrNull<Button>("CenterContainer/MenuBox/BtnNewGame");
-        _btnContinue = GetNodeOrNull<Button>("CenterContainer/MenuBox/BtnContinue");
-        _btnOptions = GetNodeOrNull<Button>("CenterContainer/MenuBox/BtnOptions");
-
-        if (_backgroundRect != null)
-        {
-            _backgroundRect.Color = BackgroundColor;
-        }
+        _btnNewGame = GetNodeOrNull<Button>("%BtnNewGame") ?? GetNodeOrNull<Button>("MainLayout/MenuBox/BtnNewGame");
+        _btnContinue = GetNodeOrNull<Button>("%BtnContinue") ?? GetNodeOrNull<Button>("MainLayout/MenuBox/BtnContinue");
+        _btnOptions = GetNodeOrNull<Button>("%BtnOptions") ?? GetNodeOrNull<Button>("MainLayout/MenuBox/BtnOptions");
 
         SetupMenuButton(_btnNewGame, OnNewGamePressed);
         SetupMenuButton(_btnContinue, OnContinuePressed);
@@ -57,7 +46,7 @@ public partial class MainMenu : Control
     }
 
     /// <summary>
-    /// 메뉴 버튼의 폰트, 플랫 스타일, 마우스 호버 확대 애니메이션 및 클릭 이벤트를 연결합니다.
+    /// 메뉴 버튼의 폰트, 스타일, 마우스 호버 확대 애니메이션 및 클릭 이벤트를 연결합니다.
     /// </summary>
     private void SetupMenuButton(Button? button, System.Action onClick)
     {
@@ -72,7 +61,13 @@ public partial class MainMenu : Control
         button.AddThemeColorOverride("font_focus_color", HoverFontColor);
         button.AddThemeColorOverride("font_pressed_color", HoverFontColor.Darkened(0.2f));
 
-        // 마우스 호버 시 자연스럽게 중심축을 기준으로 커지도록 설정
+        // 텍스트 가독성을 위한 그림자 효과
+        button.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.85f));
+        button.AddThemeConstantOverride("shadow_offset_x", 2);
+        button.AddThemeConstantOverride("shadow_offset_y", 3);
+        button.AddThemeConstantOverride("shadow_outline_size", 4);
+
+        // 마우스 호버 시 중심축 기준 확대
         button.MouseEntered += () => AnimateHover(button, isHovered: true);
         button.MouseExited += () => AnimateHover(button, isHovered: false);
         button.Pressed += onClick;
@@ -83,7 +78,6 @@ public partial class MainMenu : Control
     /// </summary>
     private void AnimateHover(Button button, bool isHovered)
     {
-        // 버튼 중심을 기준으로 확대되도록 피벗 오프셋 설정
         button.PivotOffset = button.Size * 0.5f;
 
         Vector2 targetScale = isHovered ? new Vector2(HoverScale, HoverScale) : Vector2.One;
