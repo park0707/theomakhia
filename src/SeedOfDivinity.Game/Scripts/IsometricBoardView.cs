@@ -326,7 +326,7 @@ public partial class IsometricBoardView : Node2D
         });
 
         BuildLicenseModal(canvas);
-        UpdateUi($"Seed of Divinity 2.5D 프로토타입 준비 완료 (플랫폼: {_platformService.PlatformName}).");
+        UpdateUi($"Theomakhía (테오마키아) 2.5D 프로토타입 준비 완료 (플랫폼: {_platformService.PlatformName}).");
     }
 
     /// <summary>

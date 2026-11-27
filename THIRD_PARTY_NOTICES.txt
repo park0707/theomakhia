@@ -1,8 +1,8 @@
 ================================================================================
-SEED OF DIVINITY - THIRD-PARTY OPEN SOURCE LICENSES & ATTRIBUTIONS
+THEOMAKHÍA (테오마키아) - THIRD-PARTY OPEN SOURCE LICENSES & ATTRIBUTIONS
 ================================================================================
 
-This software (Seed of Divinity) uses open-source software and assets under
+This software (Theomakhía / 테오마키아) uses open-source software and assets under
 commercially permissive licenses. In accordance with their respective license
 terms, the copyright notices and license texts are provided below.
 

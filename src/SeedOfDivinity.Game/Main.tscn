@@ -1,14 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://c6seeddivinitymain"]
+[gd_scene format=3 uid="uid://dm2xiu4yo550d"]
 
 [ext_resource type="Script" uid="uid://by0u4uovg0d5h" path="res://Scripts/IsometricBoardView.cs" id="1_board"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=358176601]
 script = ExtResource("1_board")
-MapWidth = 14
-MapHeight = 14
-IsoTileWidth = 88.0
-IsoTileHeight = 44.0
-MapSeed = 20261125
-InitialMaxDivinity = 1000
-CrisisThresholdPercent = 20
-FollowerCount = 600

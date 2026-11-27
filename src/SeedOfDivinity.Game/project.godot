@@ -14,11 +14,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Seed of Divinity"
-config/description="2.5D 아이소메트릭 턴제 4X 문명 전략 & 신격 전쟁 시뮬레이션"
-run/main_scene="res://Main.tscn"
+config/name="Theomakhía (테오마키아)"
+config/description="Theomakhía (테오마키아) - 2.5D 아이소메트릭 턴제 4X 문명 전략 & 신격 전쟁 시뮬레이션"
+run/main_scene="res://MainMenu.tscn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
 
 [display]
 

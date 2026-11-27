@@ -3,7 +3,7 @@ using SeedOfDivinity.Core.Divinity;
 using SeedOfDivinity.Core.Map;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
-Console.WriteLine("=== Seed of Divinity 헤드리스 시뮬레이션 검증 CLI ===");
+Console.WriteLine("=== Theomakhía (테오마키아) 헤드리스 시뮬레이션 검증 CLI ===");
 
 var rng = new DeterministicRng(20261125UL);
 var grid = new TileGrid(12, 12);
