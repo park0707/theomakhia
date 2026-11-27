@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="22" fill="#171c29"/>
+  <!-- 2.5D Isometric Sacred Tile Base -->
+  <polygon points="64,50 112,74 64,98 16,74" fill="#c7a847" stroke="#ffe57f" stroke-width="2.5"/>
+  <polygon points="16,74 64,98 64,110 16,86" fill="#8c7328"/>
+  <polygon points="112,74 64,98 64,110 112,86" fill="#6b561c"/>
+  <!-- Seed of Divinity Emblem -->
+  <polygon points="64,16 84,48 64,80 44,48" fill="#5ce1e6" stroke="#ffffff" stroke-width="2.5"/>
+  <circle cx="64" cy="48" r="7" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,42 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# .NET / C# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+build/
+export/
+
+# Visual Studio / Rider / VSCode user settings & migration backups
+.vs/
+Backup/
+UpgradeLog*.htm
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Steam development test file (must NOT be shipped in release builds)
+steam_appid.txt
+
+# OS specific
+.DS_Store
+Thumbs.db

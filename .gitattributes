@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.cs text diff=csharp
+*.csproj text
+*.sln text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.tscn text
+*.tres text
+*.uid text
+*.godot text
+*.md text
+*.json text
+*.docx binary
+*.otf binary
+*.ttf binary
+*.png binary
+*.jpg binary
+*.ogg binary
+*.wav binary
