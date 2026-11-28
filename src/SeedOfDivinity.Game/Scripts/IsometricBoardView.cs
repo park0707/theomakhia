@@ -4,6 +4,7 @@ using SeedOfDivinity.Core.Deterministic;
 using SeedOfDivinity.Core.Divinity;
 using SeedOfDivinity.Core.Map;
 using SeedOfDivinity.Core.Platform;
+using SeedOfDivinity.Core.Save;
 
 namespace SeedOfDivinity.Game.Scripts;
 
@@ -62,6 +63,7 @@ public partial class IsometricBoardView : Node2D
 
     /// <summary>
     /// 노드가 씬 트리에 진입할 때 플랫폼 어댑터, 순수 C# 시뮬레이션 코어, 전략 UI를 초기화합니다.
+    /// 이어하기를 통한 진입일 경우 기존 세이브 스냅샷을 복원하며, 새 게임일 경우 초기 저장 파일을 생성합니다.
     /// </summary>
     public override void _Ready()
     {
@@ -69,8 +71,72 @@ public partial class IsometricBoardView : Node2D
         _platformService = new SteamPlatformService();
         _platformService.Initialize();
 
-        InitializeSimulation();
+        if (SaveGameManager.PendingLoadData != null)
+        {
+            RestoreFromSaveData(SaveGameManager.PendingLoadData);
+            SaveGameManager.PendingLoadData = null;
+        }
+        else
+        {
+            InitializeSimulation();
+            SaveCurrentSession();
+        }
+
         BuildStrategyUi();
+    }
+
+    /// <summary>
+    /// 저장된 세이브 스냅샷으로부터 월드맵 시드, 신성력 풀, 턴 상태를 복원합니다.
+    /// </summary>
+    private void RestoreFromSaveData(GameSaveData data)
+    {
+        MapSeed = data.MapSeed;
+        MapWidth = data.MapWidth;
+        MapHeight = data.MapHeight;
+        FollowerCount = data.FollowerCount;
+        _currentTurn = data.CurrentTurn;
+
+        var rng = new DeterministicRng(MapSeed);
+        _grid = new TileGrid(MapWidth, MapHeight);
+        _grid.GenerateProceduralTerrain(rng);
+
+        _divinity = DivinityPool.Restore(
+            data.DivinityLevel,
+            data.MaxDivinity,
+            data.CurrentDivinity,
+            data.CrisisThresholdPercent,
+            data.CumulativeSacrificeSaves,
+            data.CumulativeDoubtScore);
+
+        _selectedTile = new TileCoord(MapWidth / 2, MapHeight / 2);
+        QueueRedraw();
+    }
+
+    /// <summary>
+    /// 현재 보드판 및 시뮬레이션 상태를 SaveGameManager를 통해 user://savegame.json에 영구 저장합니다.
+    /// </summary>
+    public void SaveCurrentSession()
+    {
+        if (_divinity == null)
+        {
+            return;
+        }
+
+        var snapshot = new GameSaveData
+        {
+            MapSeed = MapSeed,
+            MapWidth = MapWidth,
+            MapHeight = MapHeight,
+            CurrentTurn = _currentTurn,
+            DivinityLevel = _divinity.DivinityLevel,
+            CurrentDivinity = _divinity.CurrentDivinity,
+            MaxDivinity = _divinity.MaxDivinity,
+            CrisisThresholdPercent = _divinity.CrisisThresholdPercent,
+            CumulativeSacrificeSaves = _divinity.CumulativeSacrificeSaves,
+            CumulativeDoubtScore = _divinity.CumulativeDoubtScore,
+            FollowerCount = FollowerCount
+        };
+        SaveGameManager.SaveGame(snapshot);
     }
 
     /// <summary>
@@ -111,6 +177,14 @@ public partial class IsometricBoardView : Node2D
                 UpdateUi("라이선스 / 크레딧 모달 창을 닫았습니다.");
                 GetViewport().SetInputAsHandled();
             }
+            return;
+        }
+
+        if (@event is InputEventKey escapeEvent && escapeEvent.Pressed && escapeEvent.Keycode == Key.Escape)
+        {
+            SaveCurrentSession();
+            GetTree().ChangeSceneToFile("res://MainMenu.tscn");
+            GetViewport().SetInputAsHandled();
             return;
         }
 
@@ -282,6 +356,7 @@ public partial class IsometricBoardView : Node2D
             {
                 FollowerCount += 80;
                 _platformService.UnlockAchievement("ACH_FIRST_MIRACLE");
+                SaveCurrentSession();
                 UpdateUi("신성력을 250 깎아 변방 도시의 역병을 치유했습니다! (백엔드 헌신 누적 +1, 신도 +80)");
             }
             else
@@ -294,12 +369,14 @@ public partial class IsometricBoardView : Node2D
         {
             _divinity.RecordPassiveAvoidance(1);
             FollowerCount = Mathf.Max(0, FollowerCount - 60);
+            SaveCurrentSession();
             UpdateUi("위기를 방관하여 본체 신성력을 아꼈으나, 신도 60명을 잃고 신에 대한 의심이 증가했습니다.");
         });
 
         AddActionButton(btnBar, "⬆️ 신성 레벨업 (+500)", () =>
         {
             _divinity.LevelUp(500);
+            SaveCurrentSession();
             UpdateUi($"신성 레벨이 {_divinity.DivinityLevel}(으)로 상승하여 최대 신성력이 {_divinity.MaxDivinity}이 되었습니다!");
         });
 
@@ -307,6 +384,7 @@ public partial class IsometricBoardView : Node2D
         {
             MapSeed += 7;
             InitializeSimulation();
+            SaveCurrentSession();
             UpdateUi($"새로운 시드({MapSeed})로 월드맵을 재생성하고 신도 수({FollowerCount}명)를 초기값으로 리셋했습니다.");
         });
 
@@ -315,8 +393,15 @@ public partial class IsometricBoardView : Node2D
             _currentTurn++;
             _platformService.RunCallbacks();
             int delta = _divinity.ProcessTurnGeneration(FollowerCount, baseFaithRatePer100: 15);
+            SaveCurrentSession();
             string deltaText = delta >= 0 ? $"+{delta} 회복" : $"{delta} 자연 감소(의심 패널티!)";
             UpdateUi($"{_currentTurn}턴 시작: 신성력 {deltaText}");
+        });
+
+        AddActionButton(btnBar, "💾 저장 후 메인 메뉴로", () =>
+        {
+            SaveCurrentSession();
+            GetTree().ChangeSceneToFile("res://MainMenu.tscn");
         });
 
         AddActionButton(btnBar, "📜 라이선스 / 크레딧", () =>

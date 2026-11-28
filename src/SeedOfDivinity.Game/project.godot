@@ -32,7 +32,7 @@ project/solution_directory="../.."
 
 [gui]
 
-theme/custom_font="res://Assets/Fonts/Pretendard-Medium.otf"
+theme/custom_font="res://Assets/Fonts/ChosunMyeongjo.ttf"
 
 [rendering]
 

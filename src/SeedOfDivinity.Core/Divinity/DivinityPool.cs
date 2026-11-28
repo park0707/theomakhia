@@ -58,6 +58,27 @@ public sealed class DivinityPool
     }
 
     /// <summary>
+    /// 저장된 세이브 스냅샷으로부터 신성력 및 백엔드 누적 성향 상태를 온전히 복원합니다.
+    /// </summary>
+    public static DivinityPool Restore(
+        int divinityLevel,
+        int maxDivinity,
+        int currentDivinity,
+        int crisisThresholdPercent,
+        int cumulativeSacrificeSaves,
+        int cumulativeDoubtScore)
+    {
+        var pool = new DivinityPool(maxDivinity, crisisThresholdPercent)
+        {
+            DivinityLevel = Math.Max(1, divinityLevel),
+            CurrentDivinity = Math.Clamp(currentDivinity, 0, maxDivinity),
+            CumulativeSacrificeSaves = Math.Max(0, cumulativeSacrificeSaves),
+            CumulativeDoubtScore = Math.Max(0, cumulativeDoubtScore)
+        };
+        return pool;
+    }
+
+    /// <summary>
     /// 신성 레벨을 상승시키고 최대 보유 신성력을 확장합니다.
     /// </summary>
     /// <param name="additionalMaxDivinity">레벨업으로 추가되는 최대 신성력</param>

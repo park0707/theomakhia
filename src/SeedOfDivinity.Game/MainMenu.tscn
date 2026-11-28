@@ -1,10 +1,74 @@
-[gd_scene load_steps=4 format=3 uid="uid://mainmenusod01"]
+[gd_scene format=3 uid="uid://oa1t7v332qqq"]
 
-[ext_resource type="Script" path="res://Scripts/MainMenu.cs" id="1_mainmenu"]
-[ext_resource type="Texture2D" path="res://Assets/Images/main_menu_bg.jpg" id="2_bg"]
-[ext_resource type="Texture2D" path="res://Assets/Images/title_logo.png" id="3_logo"]
+[ext_resource type="Script" uid="uid://4vvau1g72ylk" path="res://Scripts/MainMenu.cs" id="1_mainmenu"]
+[ext_resource type="Texture2D" uid="uid://pot6t02i0te0" path="res://Assets/Images/main_menu_bg.jpg" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://dsflesvjk8pbt" path="res://Assets/Images/title_logo.png" id="3_logo"]
+[ext_resource type="FontFile" uid="uid://c7telyl7fg0fp" path="res://Assets/Fonts/ChosunMyeongjo.ttf" id="4_font_kr"]
+[ext_resource type="FontFile" uid="uid://b0raq1u22p27t" path="res://Assets/Fonts/Cinzel-Bold.ttf" id="5_font_en"]
 
-[node name="MainMenu" type="Control"]
+[sub_resource type="Shader" id="Shader_left_vignette"]
+code = "shader_type canvas_item;
+
+uniform float left_opacity : hint_range(0.0, 1.0) = 0.82;
+uniform float fade_end_x : hint_range(0.2, 0.8) = 0.48;
+uniform float edge_vignette : hint_range(0.0, 0.6) = 0.22;
+
+void fragment() {
+	float left_mask = 1.0 - smoothstep(0.05, fade_end_x, UV.x);
+	float bottom_mask = smoothstep(0.80, 1.0, UV.y) * 0.38;
+	vec2 centered = (UV - vec2(0.5)) * vec2(1.12, 1.0);
+	float rim_mask = smoothstep(0.18, 0.58, dot(centered, centered)) * edge_vignette;
+	float alpha = clamp(max(left_mask * left_opacity, max(bottom_mask, rim_mask)), 0.0, 0.90);
+	COLOR = vec4(0.032, 0.045, 0.078, alpha);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = SubResource("Shader_left_vignette")
+shader_parameter/left_opacity = 0.82
+shader_parameter/fade_end_x = 0.48
+shader_parameter/edge_vignette = 0.22
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ember_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_ember_tex"]
+offsets = PackedFloat32Array(0, 0.38, 1)
+colors = PackedColorArray(1, 0.96, 0.82, 1, 1, 0.74, 0.25, 0.55, 1, 0.48, 0.1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ember"]
+gradient = SubResource("Gradient_ember_tex")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_ember_lifetime"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 0, 1, 0.86, 0.44, 0.82, 1, 0.68, 0.24, 0.65, 1, 0.45, 0.12, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_panel"]
+content_margin_left = 36.0
+content_margin_top = 30.0
+content_margin_right = 36.0
+content_margin_bottom = 30.0
+bg_color = Color(0.055, 0.072, 0.115, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.64, 0.32, 0.72)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.75)
+shadow_size = 24
+
+[node name="MainMenu" type="Control" unique_id=1033150485]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,90 +77,323 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mainmenu")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="BackgroundClip" type="Control" parent="." unique_id=1860235713]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="BackgroundClip" unique_id=1546788514]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="DarkOverlay" type="ColorRect" parent="."]
+[node name="LeftVignetteOverlay" type="ColorRect" parent="." unique_id=525639823]
+material = SubResource("ShaderMaterial_vignette")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.22)
+mouse_filter = 2
 
-[node name="MainLayout" type="VBoxContainer" parent="."]
+[node name="GoldenEmbers" type="CPUParticles2D" parent="." unique_id=23903851]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_ember_add")
+position = Vector2(800, 885)
+amount = 46
+texture = SubResource("GradientTexture2D_ember")
+lifetime = 8.5
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(820, 130)
+direction = Vector2(0.26, -1)
+spread = 28.0
+gravity = Vector2(3, -7)
+initial_velocity_min = 16.0
+initial_velocity_max = 38.0
+damping_min = 1.0
+damping_max = 2.5
+scale_amount_min = 0.22
+scale_amount_max = 0.66
+color_ramp = SubResource("Gradient_ember_lifetime")
+
+[node name="LeftSafeMargin" type="MarginContainer" parent="." unique_id=1597568504]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 9
 anchor_bottom = 1.0
-grow_horizontal = 2
+offset_right = 610.0
 grow_vertical = 2
-alignment = 1
-theme_override_constants/separation = 26
+theme_override_constants/margin_left = 76
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 48
 
-[node name="TitleLogo" type="TextureRect" parent="MainLayout"]
-custom_minimum_size = Vector2(669, 373)
+[node name="BrandAndMenuColumn" type="VBoxContainer" parent="LeftSafeMargin" unique_id=1951806358]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLogo" type="TextureRect" parent="LeftSafeMargin/BrandAndMenuColumn" unique_id=207991294]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(476, 266)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
 texture = ExtResource("3_logo")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MenuBox" type="VBoxContainer" parent="MainLayout"]
+[node name="TempleDivider" type="HBoxContainer" parent="LeftSafeMargin/BrandAndMenuColumn" unique_id=1186890809]
+custom_minimum_size = Vector2(440, 22)
 layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="LeftGoldLine" type="ColorRect" parent="LeftSafeMargin/BrandAndMenuColumn/TempleDivider" unique_id=1462070917]
+custom_minimum_size = Vector2(48, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.86, 0.7, 0.34, 0.62)
+
+[node name="DiamondCrest" type="Label" parent="LeftSafeMargin/BrandAndMenuColumn/TempleDivider" unique_id=1493870313]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.42, 0.9)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("5_font_en")
+theme_override_font_sizes/font_size = 14
+text = "❖"
+vertical_alignment = 1
+
+[node name="RightGoldLine" type="ColorRect" parent="LeftSafeMargin/BrandAndMenuColumn/TempleDivider" unique_id=1088082183]
+custom_minimum_size = Vector2(310, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.86, 0.7, 0.34, 0.28)
+
+[node name="MenuSpacer" type="Control" parent="LeftSafeMargin/BrandAndMenuColumn" unique_id=2123900936]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuBox" type="VBoxContainer" parent="LeftSafeMargin/BrandAndMenuColumn" unique_id=803284786]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="BtnNewGame" type="Button" parent="LeftSafeMargin/BrandAndMenuColumn/MenuBox" unique_id=2122322108]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(390, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_fonts/font = ExtResource("4_font_kr")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "  ✦   새로하기"
+flat = true
+alignment = 0
+
+[node name="BtnContinue" type="Button" parent="LeftSafeMargin/BrandAndMenuColumn/MenuBox" unique_id=1621615296]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(390, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_fonts/font = ExtResource("4_font_kr")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "  ✦   이어하기"
+flat = true
+alignment = 0
+
+[node name="BtnOptions" type="Button" parent="LeftSafeMargin/BrandAndMenuColumn/MenuBox" unique_id=68801551]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(390, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_fonts/font = ExtResource("4_font_kr")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "  ✦   옵션"
+flat = true
+alignment = 0
+
+[node name="BtnQuit" type="Button" parent="LeftSafeMargin/BrandAndMenuColumn/MenuBox" unique_id=633908520]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(390, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_fonts/font = ExtResource("4_font_kr")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "  ✦   게임종료"
+flat = true
+alignment = 0
+
+[node name="FooterMargin" type="MarginContainer" parent="." unique_id=221593644]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -504.0
+offset_top = -33.0
+offset_right = 32.0
+offset_bottom = 18.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 9
+
+[node name="VersionLabel" type="Label" parent="FooterMargin" unique_id=232461823]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.74, 0.78)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("5_font_en")
+theme_override_font_sizes/font_size = 14
+text = "Early Access v0.1.0   •   © 2026 Theomakhía Project"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OptionsModalBackdrop" type="ColorRect" parent="." unique_id=127780975]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.76)
+
+[node name="ModalCenter" type="CenterContainer" parent="OptionsModalBackdrop" unique_id=1376338510]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionsPanel" type="PanelContainer" parent="OptionsModalBackdrop/ModalCenter" unique_id=2018141791]
+custom_minimum_size = Vector2(640, 468)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_panel")
+
+[node name="ModalVBox" type="VBoxContainer" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel" unique_id=255498996]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="OptionsTitleLabel" type="Label" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel/ModalVBox" unique_id=1545096028]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.84, 0.48, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("4_font_kr")
+theme_override_font_sizes/font_size = 26
+text = "✦   환경 설정   ✦"
+horizontal_alignment = 1
+
+[node name="ModalDivider" type="ColorRect" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel/ModalVBox" unique_id=286516723]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.78, 0.64, 0.32, 0.42)
+
+[node name="LanguageRow" type="HBoxContainer" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel/ModalVBox" unique_id=1084232342]
+layout_mode = 2
+theme_override_constants/separation = 20
 alignment = 1
-theme_override_constants/separation = 22
 
-[node name="BtnNewGame" type="Button" parent="MainLayout/MenuBox"]
+[node name="LanguageSettingLabel" type="Label" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel/ModalVBox/LanguageRow" unique_id=2139309026]
 unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("4_font_kr")
+theme_override_font_sizes/font_size = 20
+text = "표시 언어 (Language)"
+vertical_alignment = 1
+
+[node name="BtnLangKo" type="Button" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel/ModalVBox/LanguageRow" unique_id=11251365]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 42)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_font_kr")
+theme_override_font_sizes/font_size = 18
+text = "한국어"
+
+[node name="BtnLangEn" type="Button" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel/ModalVBox/LanguageRow" unique_id=747432236]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 42)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("5_font_en")
+theme_override_font_sizes/font_size = 16
+text = "English"
+
+[node name="ModalBottomSpacer" type="Control" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel/ModalVBox" unique_id=722462099]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnCloseOptions" type="Button" parent="OptionsModalBackdrop/ModalCenter/OptionsPanel/ModalVBox" unique_id=1609847381]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 3
-theme_override_constants/shadow_outline_size = 4
-theme_override_font_sizes/font_size = 42
-text = "새로하기"
-flat = true
-
-[node name="BtnContinue" type="Button" parent="MainLayout/MenuBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 3
-theme_override_constants/shadow_outline_size = 4
-theme_override_font_sizes/font_size = 42
-text = "이어하기"
-flat = true
-
-[node name="BtnOptions" type="Button" parent="MainLayout/MenuBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 3
-theme_override_constants/shadow_outline_size = 4
-theme_override_font_sizes/font_size = 42
-text = "옵션"
-flat = true
+theme_override_fonts/font = ExtResource("4_font_kr")
+theme_override_font_sizes/font_size = 19
+text = "확인 및 닫기"

@@ -1,0 +1,30 @@
+{
+  "ko": {
+    "menu.new_game": "새로하기",
+    "menu.continue": "이어하기",
+    "menu.options": "옵션",
+    "menu.quit": "게임종료",
+    "options.title": "환경 설정",
+    "options.master_volume": "전체 볼륨",
+    "options.bgm_volume": "배경음악",
+    "options.sfx_volume": "효과음",
+    "options.language_label": "표시 언어 (Language)",
+    "options.lang_ko": "한국어",
+    "options.lang_en": "English",
+    "options.close": "확인 및 닫기"
+  },
+  "en": {
+    "menu.new_game": "NEW GAME",
+    "menu.continue": "CONTINUE",
+    "menu.options": "OPTIONS",
+    "menu.quit": "EXIT GAME",
+    "options.title": "OPTIONS",
+    "options.master_volume": "Master Volume",
+    "options.bgm_volume": "Music (BGM)",
+    "options.sfx_volume": "Sound Effects (SFX)",
+    "options.language_label": "Display Language (표시 언어)",
+    "options.lang_ko": "한국어",
+    "options.lang_en": "English",
+    "options.close": "CONFIRM & CLOSE"
+  }
+}
