@@ -44,6 +44,24 @@ public sealed class GameSaveData
     /// <summary>현재 총 신도 수(인구)입니다.</summary>
     public int FollowerCount { get; set; } = 600;
 
+    /// <summary>이번 게임에서 플레이어 신이 사용하는 진명(True Name)입니다.</summary>
+    public string GodTrueName { get; set; } = "아페이론";
+
+    /// <summary>선택한 신격 카탈로그 ID입니다.</summary>
+    public string SelectedGodId { get; set; } = "god_war";
+
+    /// <summary>선택한 수호 종족 유형(정수값)입니다.</summary>
+    public int SelectedSpecies { get; set; }
+
+    /// <summary>선택한 게임 난이도 단계(0: 필멸자 ~ 3: 황혼)입니다.</summary>
+    public int Difficulty { get; set; } = 1;
+
+    /// <summary>월드에 등장하는 경쟁 NPC 신의 수입니다.</summary>
+    public int RivalGodCount { get; set; } = 3;
+
+    /// <summary>난이도에 따른 경쟁 NPC 세력의 초기 자원 배율(천분율, 1000 = 100%)입니다.</summary>
+    public int RivalResourceMultiplierPermille { get; set; } = 1000;
+
     /// <summary>마지막으로 저장된 UTC 일시입니다.</summary>
     public DateTime SavedAtUtc { get; set; } = DateTime.UtcNow;
 

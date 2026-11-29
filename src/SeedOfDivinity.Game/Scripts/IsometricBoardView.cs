@@ -1,10 +1,13 @@
+using System.Linq;
 using System.Text;
 using Godot;
+using SeedOfDivinity.Core.Civilization;
 using SeedOfDivinity.Core.Deterministic;
 using SeedOfDivinity.Core.Divinity;
 using SeedOfDivinity.Core.Map;
 using SeedOfDivinity.Core.Platform;
 using SeedOfDivinity.Core.Save;
+using SeedOfDivinity.Core.Setup;
 
 namespace SeedOfDivinity.Game.Scripts;
 
@@ -50,6 +53,12 @@ public partial class IsometricBoardView : Node2D
     public int FollowerCount { get; set; } = 600;
 
     private int _initialFollowerCount = 600;
+    private string _godTrueName = "아레스";
+    private string _selectedGodId = "god_war";
+    private SpeciesType _selectedSpecies = SpeciesType.Human;
+    private DifficultyLevel _difficulty = DifficultyLevel.Demigod;
+    private int _rivalGodCount = 3;
+    private int _rivalResourceMultiplierPermille = 1000;
     private TileGrid _grid = null!;
     private DivinityPool _divinity = null!;
     private IPlatformService _platformService = null!;
@@ -95,6 +104,12 @@ public partial class IsometricBoardView : Node2D
         MapHeight = data.MapHeight;
         FollowerCount = data.FollowerCount;
         _currentTurn = data.CurrentTurn;
+        _godTrueName = string.IsNullOrWhiteSpace(data.GodTrueName) ? "아레스" : data.GodTrueName;
+        _selectedGodId = string.IsNullOrWhiteSpace(data.SelectedGodId) ? "god_war" : data.SelectedGodId;
+        _selectedSpecies = (SpeciesType)data.SelectedSpecies;
+        _difficulty = (DifficultyLevel)data.Difficulty;
+        _rivalGodCount = data.RivalGodCount > 0 ? data.RivalGodCount : 3;
+        _rivalResourceMultiplierPermille = data.RivalResourceMultiplierPermille > 0 ? data.RivalResourceMultiplierPermille : 1000;
 
         var rng = new DeterministicRng(MapSeed);
         _grid = new TileGrid(MapWidth, MapHeight);
@@ -134,7 +149,13 @@ public partial class IsometricBoardView : Node2D
             CrisisThresholdPercent = _divinity.CrisisThresholdPercent,
             CumulativeSacrificeSaves = _divinity.CumulativeSacrificeSaves,
             CumulativeDoubtScore = _divinity.CumulativeDoubtScore,
-            FollowerCount = FollowerCount
+            FollowerCount = FollowerCount,
+            GodTrueName = _godTrueName,
+            SelectedGodId = _selectedGodId,
+            SelectedSpecies = (int)_selectedSpecies,
+            Difficulty = (int)_difficulty,
+            RivalGodCount = _rivalGodCount,
+            RivalResourceMultiplierPermille = _rivalResourceMultiplierPermille
         };
         SaveGameManager.SaveGame(snapshot);
     }
@@ -546,8 +567,17 @@ public partial class IsometricBoardView : Node2D
             ? $" ⚠️ [위기! {_divinity.CrisisThresholdPercent}% 이하]"
             : " [안정]";
 
+        var godEntry = NewGameSetupCatalog.CreateDefaultGodCatalog()
+            .FirstOrDefault(g => string.Equals(g.Id, _selectedGodId, System.StringComparison.OrdinalIgnoreCase));
+        var speciesEntry = NewGameSetupCatalog.CreateDefaultSpeciesCatalog()
+            .FirstOrDefault(s => s.Species == _selectedSpecies);
+        var diffPreset = NewGameSetupCatalog.GetDifficultyPreset(_difficulty);
+
+        string godName = godEntry?.NameKo ?? _selectedGodId;
+        string speciesName = speciesEntry?.NameKo ?? _selectedSpecies.ToString();
+
         _statusLabel.Text =
-            $"턴: {_currentTurn} | 신성 Lv.{_divinity.DivinityLevel} | 신성력: {_divinity.CurrentDivinity}/{_divinity.MaxDivinity}{crisisTag} | 신도: {FollowerCount}명 | 헌신: {_divinity.CumulativeSacrificeSaves} | 의심: {_divinity.CumulativeDoubtScore} | 플랫폼: {_platformService.PlatformName}";
+            $"진명: {_godTrueName} ({godName} / {speciesName}) | 턴: {_currentTurn} | 신성 Lv.{_divinity.DivinityLevel} | 신성력: {_divinity.CurrentDivinity}/{_divinity.MaxDivinity}{crisisTag} | 신도: {FollowerCount}명 | 난이도: {diffPreset.NameKo} (경쟁 신 {_rivalGodCount}명, 자원 {_rivalResourceMultiplierPermille / 10}%)";
         _logLabel.Text = $"▶ {message}";
     }
 }

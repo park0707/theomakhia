@@ -155,6 +155,11 @@ public partial class MainMenu : Control
     private Button? _btnLangKo;
     private Button? _btnLangEn;
     private Button? _btnCloseOptions;
+    private ColorRect? _newGameConfirmBackdrop;
+    private Label? _newGameConfirmTitleLabel;
+    private Label? _newGameConfirmMessageLabel;
+    private Button? _btnConfirmNewGame;
+    private Button? _btnCloseNewGameConfirm;
     private ShaderMaterial? _sharedHoverBannerMaterial;
     private Font? _englishWithKoreanFallback;
     private AudioStreamPlayer? _clickAudioPlayer;
@@ -197,6 +202,8 @@ public partial class MainMenu : Control
         AudioSettingsManager.ApplyToAudioServer(_audioSettings);
 
         SetupOptionsModal();
+        SetupNewGameConfirmModal();
+        SetupNewGameSetupModal();
         SetupClickAudio();
         ApplyLanguage(CurrentLanguage);
         RefreshContinueButtonState();
@@ -957,7 +964,45 @@ public partial class MainMenu : Control
             ["options.bgm_volume"] = "배경음악",
             ["options.sfx_volume"] = "효과음",
             ["options.language_label"] = "표시 언어 (Language)",
-            ["options.close"] = "확인 및 닫기"
+            ["options.close"] = "확인 및 닫기",
+            ["new_game_confirm.title"] = "새로하기 확인",
+            ["new_game_confirm.message"] = "이미 진행 중인 게임이 있습니다.\n그래도 새로하시겠습니까?",
+            ["new_game_confirm.confirm"] = "확인",
+            ["new_game_confirm.close"] = "닫기",
+            ["setup.back_to_menu"] = "◀ 메인 메뉴로",
+            ["setup.title"] = "세계 창조 (NEW GAME)",
+            ["setup.tab_divinity"] = "1. 신격 및 진명",
+            ["setup.tab_species"] = "2. 수호 종족",
+            ["setup.tab_world"] = "3. 세계 규칙",
+            ["setup.true_name_label"] = "신으로서의 진명:",
+            ["setup.btn_random_name"] = "🎲 진명 랜덤",
+            ["setup.btn_random_divinity_tab"] = "🎲 신격·진명 랜덤",
+            ["setup.btn_random_species_tab"] = "🎲 수호 종족 랜덤",
+            ["setup.btn_random_world_tab"] = "🎲 세계 규칙 랜덤",
+            ["setup.filter_label"] = "해금 필터:",
+            ["setup.filter_all"] = "전체 보기",
+            ["setup.filter_unlocked"] = "해금된 것만",
+            ["setup.filter_locked"] = "해금되지 않은 것만",
+            ["setup.sort_label"] = "정렬:",
+            ["setup.sort_default"] = "기본순",
+            ["setup.sort_alpha"] = "가나다순",
+            ["setup.preview_divinity_header"] = "✦ 선택된 신격 프리뷰",
+            ["setup.preview_species_header"] = "✦ 선택된 수호 종족 프리뷰",
+            ["setup.preview_trait_title"] = "[특성 요약]",
+            ["setup.preview_starting_power"] = "시작 권능",
+            ["setup.species_section_title"] = "수호할 필멸자 종족을 선택하세요 (미해금 클릭 시 해금 조건 확인)",
+            ["setup.world_section_title"] = "세계의 난이도, 규모, 경쟁 신의 수 및 시드를 설정하세요",
+            ["setup.difficulty_label"] = "1. 난이도 선택 (초기 자원 및 경쟁 세력 자원 차등)",
+            ["setup.world_size_label"] = "2. 월드 크기 (Map Size)",
+            ["setup.size_small"] = "소형 (12 × 12)",
+            ["setup.size_standard"] = "표준 (16 × 16)",
+            ["setup.size_large"] = "대형 (24 × 24)",
+            ["setup.rival_count_label"] = "3. 경쟁 NPC 신의 수 (Rival Gods)",
+            ["setup.seed_label"] = "4. 세계의 씨앗 (World Seed)",
+            ["setup.btn_random_seed"] = "🎲 시드 무작위 생성",
+            ["setup.world_preview_header"] = "✦ 세계 창조 종합 브리핑",
+            ["setup.btn_all_random"] = "🎲 전부 랜덤",
+            ["setup.btn_start_game"] = "✦ 창세 시작 (START) ✦"
         };
 
         _i18nTable["en"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -971,7 +1016,45 @@ public partial class MainMenu : Control
             ["options.bgm_volume"] = "Music (BGM)",
             ["options.sfx_volume"] = "Sound Effects (SFX)",
             ["options.language_label"] = "Display Language (표시 언어)",
-            ["options.close"] = "CONFIRM & CLOSE"
+            ["options.close"] = "CONFIRM & CLOSE",
+            ["new_game_confirm.title"] = "NEW GAME",
+            ["new_game_confirm.message"] = "A game is already in progress.\nDo you still want to start a new game?",
+            ["new_game_confirm.confirm"] = "CONFIRM",
+            ["new_game_confirm.close"] = "CLOSE",
+            ["setup.back_to_menu"] = "◀ BACK TO MENU",
+            ["setup.title"] = "WORLD CREATION (NEW GAME)",
+            ["setup.tab_divinity"] = "1. DIVINITY & TRUE NAME",
+            ["setup.tab_species"] = "2. GUARDIAN SPECIES",
+            ["setup.tab_world"] = "3. WORLD RULES",
+            ["setup.true_name_label"] = "True Name of Divinity:",
+            ["setup.btn_random_name"] = "🎲 Random Name",
+            ["setup.btn_random_divinity_tab"] = "🎲 Random God & Name",
+            ["setup.btn_random_species_tab"] = "🎲 Random Species",
+            ["setup.btn_random_world_tab"] = "🎲 Random World Rules",
+            ["setup.filter_label"] = "Filter:",
+            ["setup.filter_all"] = "All",
+            ["setup.filter_unlocked"] = "Unlocked Only",
+            ["setup.filter_locked"] = "Locked Only",
+            ["setup.sort_label"] = "Sort:",
+            ["setup.sort_default"] = "Default",
+            ["setup.sort_alpha"] = "A - Z",
+            ["setup.preview_divinity_header"] = "✦ DIVINITY PREVIEW",
+            ["setup.preview_species_header"] = "✦ GUARDIAN SPECIES PREVIEW",
+            ["setup.preview_trait_title"] = "[Trait Summary]",
+            ["setup.preview_starting_power"] = "Starting Power",
+            ["setup.species_section_title"] = "Choose a mortal species to guide (Click locked entries to view conditions)",
+            ["setup.world_section_title"] = "Configure world difficulty, map size, rival gods, and procedural seed",
+            ["setup.difficulty_label"] = "1. Difficulty (Adjusts Starting & Rival Resources)",
+            ["setup.world_size_label"] = "2. World Map Size",
+            ["setup.size_small"] = "Small (12 × 12)",
+            ["setup.size_standard"] = "Standard (16 × 16)",
+            ["setup.size_large"] = "Large (24 × 24)",
+            ["setup.rival_count_label"] = "3. Number of Rival NPC Gods",
+            ["setup.seed_label"] = "4. World Map Seed",
+            ["setup.btn_random_seed"] = "🎲 Randomize Seed",
+            ["setup.world_preview_header"] = "✦ WORLD CREATION BRIEFING",
+            ["setup.btn_all_random"] = "🎲 ALL RANDOM",
+            ["setup.btn_start_game"] = "✦ START CREATION ✦"
         };
 
         const string jsonPath = "res://Assets/Localization/main_menu_i18n.json";
@@ -1089,6 +1172,44 @@ public partial class MainMenu : Control
 
         StyleModalButton(_btnLangKo, isSelected: !isEnglish);
         StyleModalButton(_btnLangEn, isSelected: isEnglish);
+
+        if (_newGameConfirmTitleLabel != null)
+        {
+            _newGameConfirmTitleLabel.Text = $"✦   {GetLocalizedString("new_game_confirm.title")}   ✦";
+            if (activeMenuFont != null)
+            {
+                _newGameConfirmTitleLabel.AddThemeFontOverride("font", activeMenuFont);
+            }
+        }
+
+        if (_newGameConfirmMessageLabel != null)
+        {
+            _newGameConfirmMessageLabel.Text = GetLocalizedString("new_game_confirm.message");
+            if (activeMenuFont != null)
+            {
+                _newGameConfirmMessageLabel.AddThemeFontOverride("font", activeMenuFont);
+            }
+        }
+
+        if (_btnConfirmNewGame != null)
+        {
+            _btnConfirmNewGame.Text = GetLocalizedString("new_game_confirm.confirm");
+            if (activeMenuFont != null)
+            {
+                _btnConfirmNewGame.AddThemeFontOverride("font", activeMenuFont);
+            }
+        }
+
+        if (_btnCloseNewGameConfirm != null)
+        {
+            _btnCloseNewGameConfirm.Text = GetLocalizedString("new_game_confirm.close");
+            if (activeMenuFont != null)
+            {
+                _btnCloseNewGameConfirm.AddThemeFontOverride("font", activeMenuFont);
+            }
+        }
+
+        RefreshAllSetupTabsUi();
     }
 
     /// <summary>
@@ -1286,6 +1407,20 @@ public partial class MainMenu : Control
     {
         if (@event is InputEventKey keyEvent && keyEvent.Pressed && keyEvent.Keycode == Key.Escape)
         {
+            if (_newGameSetupBackdrop != null && _newGameSetupBackdrop.Visible)
+            {
+                CloseNewGameSetupModal();
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+
+            if (_newGameConfirmBackdrop != null && _newGameConfirmBackdrop.Visible)
+            {
+                CloseNewGameConfirmModal();
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+
             if (_optionsModalBackdrop != null && _optionsModalBackdrop.Visible)
             {
                 CloseOptionsModal();
@@ -1299,9 +1434,139 @@ public partial class MainMenu : Control
 
     private void OnNewGamePressed()
     {
-        GD.Print("[MainMenu] 새로하기 선택: 신규 월드로 진입합니다.");
-        SaveGameManager.PendingLoadData = null;
-        GetTree().ChangeSceneToFile("res://Main.tscn");
+        if (SaveGameManager.HasActiveGame())
+        {
+            if (_newGameConfirmBackdrop != null)
+            {
+                _newGameConfirmBackdrop.Visible = true;
+            }
+            return;
+        }
+
+        StartNewGameConfirmed();
+    }
+
+    private void StartNewGameConfirmed()
+    {
+        GD.Print("[MainMenu] 새로하기 설정('세계 창조') 화면을 엽니다.");
+        OpenNewGameSetupModal();
+    }
+
+    private void CloseNewGameConfirmModal()
+    {
+        if (_newGameConfirmBackdrop != null)
+        {
+            _newGameConfirmBackdrop.Visible = false;
+        }
+    }
+
+    /// <summary>
+    /// 진행 중인 게임이 있을 때 [새로하기] 클릭 시 덮어쓰기 여부를 묻는 신화풍 확인 모달 팝업을 구성합니다.
+    /// </summary>
+    private void SetupNewGameConfirmModal()
+    {
+        _newGameConfirmBackdrop = new ColorRect
+        {
+            Name = "NewGameConfirmBackdrop",
+            Visible = false,
+            Color = new Color(0.02f, 0.03f, 0.06f, 0.76f),
+            MouseFilter = MouseFilterEnum.Stop
+        };
+        _newGameConfirmBackdrop.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        AddChild(_newGameConfirmBackdrop);
+
+        var center = new CenterContainer();
+        center.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        _newGameConfirmBackdrop.AddChild(center);
+
+        var panelBox = new StyleBoxFlat
+        {
+            ContentMarginLeft = 36.0f,
+            ContentMarginTop = 28.0f,
+            ContentMarginRight = 36.0f,
+            ContentMarginBottom = 28.0f,
+            BgColor = new Color(0.055f, 0.072f, 0.115f, 0.96f),
+            BorderWidthLeft = 1,
+            BorderWidthTop = 1,
+            BorderWidthRight = 1,
+            BorderWidthBottom = 1,
+            BorderColor = new Color(0.78f, 0.64f, 0.32f, 0.72f),
+            CornerRadiusTopLeft = 4,
+            CornerRadiusTopRight = 4,
+            CornerRadiusBottomRight = 4,
+            CornerRadiusBottomLeft = 4,
+            ShadowColor = new Color(0, 0, 0, 0.75f),
+            ShadowSize = 24
+        };
+
+        var panel = new PanelContainer
+        {
+            CustomMinimumSize = new Vector2(480, 230)
+        };
+        panel.AddThemeStyleboxOverride("panel", panelBox);
+        center.AddChild(panel);
+
+        var vbox = new VBoxContainer();
+        vbox.AddThemeConstantOverride("separation", 18);
+        panel.AddChild(vbox);
+
+        _newGameConfirmTitleLabel = new Label
+        {
+            HorizontalAlignment = HorizontalAlignment.Center
+        };
+        _newGameConfirmTitleLabel.AddThemeColorOverride("font_color", new Color(0.96f, 0.84f, 0.48f, 1.0f));
+        _newGameConfirmTitleLabel.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.9f));
+        _newGameConfirmTitleLabel.AddThemeConstantOverride("shadow_offset_x", 1);
+        _newGameConfirmTitleLabel.AddThemeConstantOverride("shadow_offset_y", 2);
+        _newGameConfirmTitleLabel.AddThemeFontSizeOverride("font_size", 24);
+        vbox.AddChild(_newGameConfirmTitleLabel);
+
+        var divider = new ColorRect
+        {
+            CustomMinimumSize = new Vector2(0, 1),
+            Color = new Color(0.78f, 0.64f, 0.32f, 0.42f)
+        };
+        vbox.AddChild(divider);
+
+        _newGameConfirmMessageLabel = new Label
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            SizeFlagsVertical = SizeFlags.ExpandFill,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart
+        };
+        _newGameConfirmMessageLabel.AddThemeColorOverride("font_color", new Color(0.90f, 0.92f, 0.96f, 1.0f));
+        _newGameConfirmMessageLabel.AddThemeFontSizeOverride("font_size", 19);
+        vbox.AddChild(_newGameConfirmMessageLabel);
+
+        var btnRow = new HBoxContainer
+        {
+            Alignment = BoxContainer.AlignmentMode.Center
+        };
+        btnRow.AddThemeConstantOverride("separation", 20);
+        vbox.AddChild(btnRow);
+
+        _btnCloseNewGameConfirm = new Button
+        {
+            CustomMinimumSize = new Vector2(140, 42),
+            FocusMode = FocusModeEnum.None,
+            MouseDefaultCursorShape = CursorShape.PointingHand
+        };
+        _btnCloseNewGameConfirm.AddThemeFontSizeOverride("font_size", 18);
+        StyleModalButton(_btnCloseNewGameConfirm, isSelected: false);
+        _btnCloseNewGameConfirm.Pressed += CloseNewGameConfirmModal;
+        btnRow.AddChild(_btnCloseNewGameConfirm);
+
+        _btnConfirmNewGame = new Button
+        {
+            CustomMinimumSize = new Vector2(140, 42),
+            FocusMode = FocusModeEnum.None,
+            MouseDefaultCursorShape = CursorShape.PointingHand
+        };
+        _btnConfirmNewGame.AddThemeFontSizeOverride("font_size", 18);
+        StyleModalButton(_btnConfirmNewGame, isSelected: true);
+        _btnConfirmNewGame.Pressed += StartNewGameConfirmed;
+        btnRow.AddChild(_btnConfirmNewGame);
     }
 
     private void OnContinuePressed()

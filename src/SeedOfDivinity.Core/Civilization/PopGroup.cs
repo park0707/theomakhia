@@ -12,7 +12,11 @@ public enum SpeciesType
     /// <summary>드워프 (기계공학, 증기기관/자동화)</summary>
     Dwarf = 2,
     /// <summary>고블린 (연금술, 군집 확장)</summary>
-    Goblin = 3
+    Goblin = 3,
+    /// <summary>천공족 (성지 수호, 고신앙심 신성력 수급)</summary>
+    Celestial = 4,
+    /// <summary>네필림 (고대 반신 거인족, 압도적 단일 전투 및 공성)</summary>
+    Nephilim = 5
 }
 
 /// <summary>
