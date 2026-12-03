@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://c8k4m2qax1v7q"]
+
+[ext_resource type="FontFile" uid="uid://c7telyl7fg0fp" path="res://Assets/Fonts/ChosunMyeongjo.ttf" id="1_font_kr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_normal"]
+bg_color = Color(0.02, 0.025, 0.04, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.38, 0.3, 0.65)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="CatalogCard" type="Button" unique_id=1150750622]
+custom_minimum_size = Vector2(260, 132)
+clip_contents = true
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_card_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_normal")
+theme_override_styles/focus = SubResource("StyleBoxFlat_card_normal")
+
+[node name="CardBgArt" type="TextureRect" parent="." unique_id=1410342813]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimOverlay" type="ColorRect" parent="." unique_id=450280689]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.02, 0.04, 0.68)
+
+[node name="OverlayContent" type="VBoxContainer" parent="." unique_id=830992426]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="IconCenter" type="CenterContainer" parent="OverlayContent" unique_id=2038099144]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CardIconRect" type="TextureRect" parent="OverlayContent/IconCenter" unique_id=1733057684]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardIconLabel" type="Label" parent="OverlayContent/IconCenter" unique_id=69669937]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
+theme_override_font_sizes/font_size = 36
+text = "✦"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardNameLabel" type="Label" parent="OverlayContent" unique_id=1539461037]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.78, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("1_font_kr")
+theme_override_font_sizes/font_size = 22
+text = "신격 / 종족"
+horizontal_alignment = 1
+vertical_alignment = 1

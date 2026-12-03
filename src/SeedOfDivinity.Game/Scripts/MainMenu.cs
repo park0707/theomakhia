@@ -73,6 +73,9 @@ public partial class MainMenu : Control
     [Export(PropertyHint.Enum, "ko,en")]
     public string CurrentLanguage { get; set; } = "ko";
 
+    /// <summary>씬 전환(메인 메뉴 ↔ 세계 창조) 시 현재 선택된 언어 코드를 유지합니다.</summary>
+    public static string? ActiveLanguage { get; set; }
+
     [ExportGroup("4. 사운드 효과 설정")]
     /// <summary>메인 화면에서 마우스를 클릭할 때마다 재생되는 효과음입니다.</summary>
     [Export]
@@ -203,8 +206,11 @@ public partial class MainMenu : Control
 
         SetupOptionsModal();
         SetupNewGameConfirmModal();
-        SetupNewGameSetupModal();
         SetupClickAudio();
+        if (!string.IsNullOrWhiteSpace(ActiveLanguage))
+        {
+            CurrentLanguage = ActiveLanguage;
+        }
         ApplyLanguage(CurrentLanguage);
         RefreshContinueButtonState();
         StartEntryFadeAndBreathing();
@@ -975,10 +981,10 @@ public partial class MainMenu : Control
             ["setup.tab_species"] = "2. 수호 종족",
             ["setup.tab_world"] = "3. 세계 규칙",
             ["setup.true_name_label"] = "신으로서의 진명:",
-            ["setup.btn_random_name"] = "🎲 진명 랜덤",
-            ["setup.btn_random_divinity_tab"] = "🎲 신격·진명 랜덤",
-            ["setup.btn_random_species_tab"] = "🎲 수호 종족 랜덤",
-            ["setup.btn_random_world_tab"] = "🎲 세계 규칙 랜덤",
+            ["setup.btn_random_name"] = "진명 랜덤",
+            ["setup.btn_random_divinity_tab"] = "신격·진명 랜덤",
+            ["setup.btn_random_species_tab"] = "수호 종족 랜덤",
+            ["setup.btn_random_world_tab"] = "세계 규칙 랜덤",
             ["setup.filter_label"] = "해금 필터:",
             ["setup.filter_all"] = "전체 보기",
             ["setup.filter_unlocked"] = "해금된 것만",
@@ -999,10 +1005,10 @@ public partial class MainMenu : Control
             ["setup.size_large"] = "대형 (24 × 24)",
             ["setup.rival_count_label"] = "3. 경쟁 NPC 신의 수 (Rival Gods)",
             ["setup.seed_label"] = "4. 세계의 씨앗 (World Seed)",
-            ["setup.btn_random_seed"] = "🎲 시드 무작위 생성",
+            ["setup.btn_random_seed"] = "시드 무작위 생성",
             ["setup.world_preview_header"] = "✦ 세계 창조 종합 브리핑",
-            ["setup.btn_all_random"] = "🎲 전부 랜덤",
-            ["setup.btn_start_game"] = "✦ 창세 시작 (START) ✦"
+            ["setup.btn_all_random"] = "전부 랜덤",
+            ["setup.btn_start_game"] = "✦ 창세 시작 ✦"
         };
 
         _i18nTable["en"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -1027,10 +1033,10 @@ public partial class MainMenu : Control
             ["setup.tab_species"] = "2. GUARDIAN SPECIES",
             ["setup.tab_world"] = "3. WORLD RULES",
             ["setup.true_name_label"] = "True Name of Divinity:",
-            ["setup.btn_random_name"] = "🎲 Random Name",
-            ["setup.btn_random_divinity_tab"] = "🎲 Random God & Name",
-            ["setup.btn_random_species_tab"] = "🎲 Random Species",
-            ["setup.btn_random_world_tab"] = "🎲 Random World Rules",
+            ["setup.btn_random_name"] = "Random Name",
+            ["setup.btn_random_divinity_tab"] = "Random God & Name",
+            ["setup.btn_random_species_tab"] = "Random Species",
+            ["setup.btn_random_world_tab"] = "Random World Rules",
             ["setup.filter_label"] = "Filter:",
             ["setup.filter_all"] = "All",
             ["setup.filter_unlocked"] = "Unlocked Only",
@@ -1051,9 +1057,9 @@ public partial class MainMenu : Control
             ["setup.size_large"] = "Large (24 × 24)",
             ["setup.rival_count_label"] = "3. Number of Rival NPC Gods",
             ["setup.seed_label"] = "4. World Map Seed",
-            ["setup.btn_random_seed"] = "🎲 Randomize Seed",
+            ["setup.btn_random_seed"] = "Randomize Seed",
             ["setup.world_preview_header"] = "✦ WORLD CREATION BRIEFING",
-            ["setup.btn_all_random"] = "🎲 ALL RANDOM",
+            ["setup.btn_all_random"] = "ALL RANDOM",
             ["setup.btn_start_game"] = "✦ START CREATION ✦"
         };
 
@@ -1115,6 +1121,7 @@ public partial class MainMenu : Control
     {
         bool isEnglish = string.Equals(languageCode, "en", StringComparison.OrdinalIgnoreCase);
         CurrentLanguage = isEnglish ? "en" : "ko";
+        ActiveLanguage = CurrentLanguage;
         TranslationServer.SetLocale(CurrentLanguage);
 
         Font? activeMenuFont = isEnglish ? _englishWithKoreanFallback : MenuFont;
@@ -1208,8 +1215,6 @@ public partial class MainMenu : Control
                 _btnCloseNewGameConfirm.AddThemeFontOverride("font", activeMenuFont);
             }
         }
-
-        RefreshAllSetupTabsUi();
     }
 
     /// <summary>
@@ -1407,13 +1412,6 @@ public partial class MainMenu : Control
     {
         if (@event is InputEventKey keyEvent && keyEvent.Pressed && keyEvent.Keycode == Key.Escape)
         {
-            if (_newGameSetupBackdrop != null && _newGameSetupBackdrop.Visible)
-            {
-                CloseNewGameSetupModal();
-                GetViewport().SetInputAsHandled();
-                return;
-            }
-
             if (_newGameConfirmBackdrop != null && _newGameConfirmBackdrop.Visible)
             {
                 CloseNewGameConfirmModal();
@@ -1448,8 +1446,9 @@ public partial class MainMenu : Control
 
     private void StartNewGameConfirmed()
     {
-        GD.Print("[MainMenu] 새로하기 설정('세계 창조') 화면을 엽니다.");
-        OpenNewGameSetupModal();
+        GD.Print("[MainMenu] 새로하기 설정('세계 창조') 씬으로 전환합니다.");
+        ActiveLanguage = CurrentLanguage;
+        GetTree().ChangeSceneToFile("res://NewGameSetup.tscn");
     }
 
     private void CloseNewGameConfirmModal()

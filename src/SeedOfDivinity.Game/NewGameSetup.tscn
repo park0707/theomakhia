@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://dn7r5w3q8y2m4"]
+
+[ext_resource type="Script" uid="uid://cgw3w70w13dvw" path="res://Scripts/NewGameSetupScreen.cs" id="1_setup_script"]
+[ext_resource type="Texture2D" uid="uid://cr65v3d67eg02" path="res://Assets/Images/Ui/temple_panel_frame.png" id="2_temple_frame"]
+[ext_resource type="Texture2D" uid="uid://biat73m028xn6" path="res://Assets/Images/Ui/button_normal.png" id="3_btn_normal"]
+[ext_resource type="Texture2D" uid="uid://cce75fefi8h3e" path="res://Assets/Images/Ui/button_selected.png" id="4_btn_selected"]
+[ext_resource type="FontFile" uid="uid://c7telyl7fg0fp" path="res://Assets/Fonts/ChosunMyeongjo.ttf" id="6_font_kr"]
+[ext_resource type="PackedScene" uid="uid://c8k4m2qax1v7q" path="res://CatalogCard.tscn" id="7_card_scene"]
+[ext_resource type="PackedScene" uid="uid://c2tdiv8m4p1xq" path="res://SetupTabDivinity.tscn" id="8_tab_divinity"]
+[ext_resource type="PackedScene" uid="uid://bfw4bdfjec50" path="res://SetupTabSpecies.tscn" id="9_tab_species"]
+[ext_resource type="PackedScene" uid="uid://catwld6v2h5ys" path="res://SetupTabWorldRules.tscn" id="10_tab_world"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_main_frame"]
+content_margin_left = 32.0
+content_margin_top = 22.0
+content_margin_right = 32.0
+content_margin_bottom = 22.0
+texture = ExtResource("2_temple_frame")
+texture_margin_left = 44.0
+texture_margin_top = 44.0
+texture_margin_right = 44.0
+texture_margin_bottom = 44.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("3_btn_normal")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_selected"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("4_btn_selected")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[node name="NewGameSetup" type="Control" unique_id=113998678]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_setup_script")
+CardScene = ExtResource("7_card_scene")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=203872077]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.035, 0.065, 1)
+
+[node name="MainFrame" type="PanelContainer" parent="." unique_id=840134079]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_main_frame")
+
+[node name="RootVBox" type="VBoxContainer" parent="MainFrame" unique_id=680651877]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="MainFrame/RootVBox" unique_id=1266994762]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnSetupBackToMenu" type="Button" parent="MainFrame/RootVBox/HeaderRow" unique_id=594219334]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_font_kr")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+text = "◀ 메인 메뉴로"
+
+[node name="SetupTitleLabel" type="Label" parent="MainFrame/RootVBox/HeaderRow" unique_id=1583907141]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.97, 0.86, 0.5, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("6_font_kr")
+theme_override_font_sizes/font_size = 28
+text = "✦   세계 창조 (NEW GAME)   ✦"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeaderRightSpacer" type="Control" parent="MainFrame/RootVBox/HeaderRow" unique_id=1611048024]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+
+[node name="TopicTabBar" type="HBoxContainer" parent="MainFrame/RootVBox" unique_id=1948892774]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnTabDivinity" type="Button" parent="MainFrame/RootVBox/TopicTabBar" unique_id=104685264]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_font_kr")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
+text = "1. 신격 및 진명"
+
+[node name="BtnTabSpecies" type="Button" parent="MainFrame/RootVBox/TopicTabBar" unique_id=1726485438]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_font_kr")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+text = "2. 수호 종족"
+
+[node name="BtnTabWorld" type="Button" parent="MainFrame/RootVBox/TopicTabBar" unique_id=17292428]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_font_kr")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+text = "3. 세계 규칙"
+
+[node name="TopDivider" type="ColorRect" parent="MainFrame/RootVBox" unique_id=1446940294]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.82, 0.68, 0.34, 0.45)
+
+[node name="ContentHost" type="Control" parent="MainFrame/RootVBox" unique_id=1896213154]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TabViewDivinity" parent="MainFrame/RootVBox/ContentHost" unique_id=331570307 instance=ExtResource("8_tab_divinity")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="TabViewSpecies" parent="MainFrame/RootVBox/ContentHost" unique_id=2137956535 instance=ExtResource("9_tab_species")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="TabViewWorld" parent="MainFrame/RootVBox/ContentHost" unique_id=622760594 instance=ExtResource("10_tab_world")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="BottomDivider" type="ColorRect" parent="MainFrame/RootVBox" unique_id=963353069]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.82, 0.68, 0.34, 0.45)
+
+[node name="FooterRow" type="HBoxContainer" parent="MainFrame/RootVBox" unique_id=147793229]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SetupFooterSummaryLabel" type="Label" parent="MainFrame/RootVBox/FooterRow" unique_id=799739391]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.9, 0.95, 1)
+theme_override_fonts/font = ExtResource("6_font_kr")
+theme_override_font_sizes/font_size = 17
+text = "진명: [아르케]  |  신격: [전쟁의 신]  |  종족: [인간]"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnSetupAllRandom" type="Button" parent="MainFrame/RootVBox/FooterRow" unique_id=1303542158]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_font_kr")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+text = "전부 랜덤"
+
+[node name="BtnSetupStartGame" type="Button" parent="MainFrame/RootVBox/FooterRow" unique_id=959177014]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_font_kr")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
+text = "✦ 창세 시작 ✦"

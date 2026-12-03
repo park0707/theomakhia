@@ -13,10 +13,44 @@ public enum SpeciesType
     Dwarf = 2,
     /// <summary>고블린 (연금술, 군집 확장)</summary>
     Goblin = 3,
-    /// <summary>천공족 (성지 수호, 고신앙심 신성력 수급)</summary>
+    /// <summary>천공족 (성지 수호, 레거시 호환)</summary>
     Celestial = 4,
-    /// <summary>네필림 (고대 반신 거인족, 압도적 단일 전투 및 공성)</summary>
-    Nephilim = 5
+    /// <summary>네필림 (신의 혈통을 이은 반신 귀족)</summary>
+    Nephilim = 5,
+    /// <summary>다크엘프 (황혼·지하의 은신 암살 및 독술 문명)</summary>
+    DuskElf = 6,
+    /// <summary>하피 (절벽 둥지 기반의 비행 기습·약탈 종족)</summary>
+    Harpy = 7,
+    /// <summary>켄타우로스 (초원을 누비는 기마 궁수 유목 문명)</summary>
+    Centaur = 8,
+    /// <summary>미노타우로스 (미궁 요새를 구축하는 중장갑 돌격 전사 종족)</summary>
+    Minotaur = 9,
+    /// <summary>리자드맨 (밀림·습지의 파충류 신정 국가)</summary>
+    Lizardfolk = 10,
+    /// <summary>나가 (강과 해안을 지배하는 수륙양용 뱀 인간 왕국)</summary>
+    Naga = 11,
+    /// <summary>호인 (둔갑술과 환영 마법에 능한 여우 수인 문명)</summary>
+    Foxfolk = 12,
+    /// <summary>코볼트 (지하 광맥 굴착과 함정 공학에 특화된 소형 파충류)</summary>
+    Kobold = 13,
+    /// <summary>오크 (전사의 명예와 정복을 숭상하는 부족 연맹)</summary>
+    Orc = 14,
+    /// <summary>아라크네 (거미줄 성벽과 독 연금술을 다루는 반인반거미 종족)</summary>
+    Arachne = 15,
+    /// <summary>트리톤 (바다와 해안 타일을 지배하는 해양 어인 종족)</summary>
+    Triton = 16,
+    /// <summary>페이 (환술과 맹약 마법을 다루는 고대 숲의 요정족)</summary>
+    Fae = 17,
+    /// <summary>골렘 (광물 자원으로 주조되는 불사신 청동·석조 자동인형)</summary>
+    Golem = 18,
+    /// <summary>망자족 (식량을 소모하지 않는 불사의 해골·미라 군단)</summary>
+    Revenant = 19,
+    /// <summary>진 (사막과 화산의 정수가 응축된 원소 정령 귀족)</summary>
+    Djinn = 20,
+    /// <summary>거인족 (산맥을 깎아 성채를 짓는 태고의 거인 후예)</summary>
+    Jotnar = 21,
+    /// <summary>균인족 (포자 네트워크로 영토를 잠식하는 버섯 군체 의식 문명)</summary>
+    Myconid = 22
 }
 
 /// <summary>

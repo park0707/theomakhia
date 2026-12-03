@@ -401,7 +401,7 @@ public partial class IsometricBoardView : Node2D
             UpdateUi($"신성 레벨이 {_divinity.DivinityLevel}(으)로 상승하여 최대 신성력이 {_divinity.MaxDivinity}이 되었습니다!");
         });
 
-        AddActionButton(btnBar, "🎲 새 랜덤 월드맵 생성", () =>
+        AddActionButton(btnBar, "새 랜덤 월드맵 생성", () =>
         {
             MapSeed += 7;
             InitializeSimulation();
