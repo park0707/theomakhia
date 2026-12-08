@@ -6,23 +6,23 @@
 [ext_resource type="Texture2D" uid="uid://cpsfwn2arypwj" path="res://Assets/Images/Ui/emblem_ring.png" id="4_emblem_ring"]
 [ext_resource type="FontFile" uid="uid://c7telyl7fg0fp" path="res://Assets/Fonts/ChosunMyeongjo.ttf" id="5_font_kr"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
-content_margin_left = 14.0
-content_margin_top = 5.0
-content_margin_right = 14.0
-content_margin_bottom = 5.0
-texture = ExtResource("2_btn_normal")
-texture_margin_left = 16.0
-texture_margin_top = 12.0
-texture_margin_right = 16.0
-texture_margin_bottom = 12.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_selected"]
 content_margin_left = 14.0
 content_margin_top = 5.0
 content_margin_right = 14.0
 content_margin_bottom = 5.0
 texture = ExtResource("3_btn_selected")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("2_btn_normal")
 texture_margin_left = 16.0
 texture_margin_top = 12.0
 texture_margin_right = 16.0
@@ -38,8 +38,6 @@ texture_margin_left = 44.0
 texture_margin_top = 44.0
 texture_margin_right = 44.0
 texture_margin_bottom = 44.0
-axis_stretch_horizontal = 0
-axis_stretch_vertical = 0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_preview_panel"]
 content_margin_left = 24.0
@@ -51,8 +49,6 @@ texture_margin_left = 44.0
 texture_margin_top = 44.0
 texture_margin_right = 44.0
 texture_margin_bottom = 44.0
-axis_stretch_horizontal = 0
-axis_stretch_vertical = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_emblem_back"]
 bg_color = Color(0.04, 0.05, 0.09, 0.92)
@@ -63,7 +59,7 @@ corner_radius_bottom_left = 56
 shadow_color = Color(0.82, 0.7, 0.38, 0.35)
 shadow_size = 14
 
-[node name="SetupTabSpecies" type="VBoxContainer"]
+[node name="SetupTabSpecies" type="VBoxContainer" unique_id=1195812100]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -71,12 +67,20 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="TopBar" type="HBoxContainer" parent="."]
+[node name="HeaderMargin" type="MarginContainer" parent="." unique_id=304588186]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HeaderMargin" unique_id=737959034]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="HeaderMargin/VBoxContainer" unique_id=948363362]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="SpeciesSectionTitleLabel" type="Label" parent="TopBar"]
+[node name="SpeciesSectionTitleLabel" type="Label" parent="HeaderMargin/VBoxContainer/TopBar" unique_id=1726708136]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
@@ -85,11 +89,11 @@ theme_override_font_sizes/font_size = 18
 text = "수호할 필멸자 종족을 선택하세요 (미해금 클릭 시 해금 조건 확인)"
 vertical_alignment = 1
 
-[node name="TopSpacer" type="Control" parent="TopBar"]
+[node name="TopSpacer" type="Control" parent="HeaderMargin/VBoxContainer/TopBar" unique_id=509497449]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BtnRandomSpeciesTab" type="Button" parent="TopBar"]
+[node name="BtnRandomSpeciesTab" type="Button" parent="HeaderMargin/VBoxContainer/TopBar" unique_id=1293008495]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 38)
 layout_mode = 2
@@ -101,12 +105,12 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "수호 종족 랜덤"
 
-[node name="FilterBar" type="HBoxContainer" parent="."]
+[node name="FilterBar" type="HBoxContainer" parent="HeaderMargin/VBoxContainer" unique_id=1364178208]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="SpeciesFilterLabel" type="Label" parent="FilterBar"]
+[node name="SpeciesFilterLabel" type="Label" parent="HeaderMargin/VBoxContainer/FilterBar" unique_id=663359131]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.92, 1)
@@ -115,7 +119,7 @@ theme_override_font_sizes/font_size = 16
 text = "해금 필터:"
 vertical_alignment = 1
 
-[node name="BtnSpeciesFilterAll" type="Button" parent="FilterBar"]
+[node name="BtnSpeciesFilterAll" type="Button" parent="HeaderMargin/VBoxContainer/FilterBar" unique_id=1804387534]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(138, 34)
 layout_mode = 2
@@ -127,7 +131,7 @@ theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "전체 보기"
 
-[node name="BtnSpeciesFilterUnlocked" type="Button" parent="FilterBar"]
+[node name="BtnSpeciesFilterUnlocked" type="Button" parent="HeaderMargin/VBoxContainer/FilterBar" unique_id=1331857663]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(138, 34)
 layout_mode = 2
@@ -139,7 +143,7 @@ theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "해금된 것만"
 
-[node name="BtnSpeciesFilterLocked" type="Button" parent="FilterBar"]
+[node name="BtnSpeciesFilterLocked" type="Button" parent="HeaderMargin/VBoxContainer/FilterBar" unique_id=1656992928]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 34)
 layout_mode = 2
@@ -151,11 +155,11 @@ theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "해금되지 않은 것만"
 
-[node name="MidSpacer" type="Control" parent="FilterBar"]
+[node name="MidSpacer" type="Control" parent="HeaderMargin/VBoxContainer/FilterBar" unique_id=317782940]
 custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 
-[node name="SpeciesSortLabel" type="Label" parent="FilterBar"]
+[node name="SpeciesSortLabel" type="Label" parent="HeaderMargin/VBoxContainer/FilterBar" unique_id=907087917]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.92, 1)
@@ -164,7 +168,7 @@ theme_override_font_sizes/font_size = 16
 text = "정렬:"
 vertical_alignment = 1
 
-[node name="BtnSpeciesSortDefault" type="Button" parent="FilterBar"]
+[node name="BtnSpeciesSortDefault" type="Button" parent="HeaderMargin/VBoxContainer/FilterBar" unique_id=2117568149]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(138, 34)
 layout_mode = 2
@@ -176,7 +180,7 @@ theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "기본순"
 
-[node name="BtnSpeciesSortAlpha" type="Button" parent="FilterBar"]
+[node name="BtnSpeciesSortAlpha" type="Button" parent="HeaderMargin/VBoxContainer/FilterBar" unique_id=49830191]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(138, 34)
 layout_mode = 2
@@ -188,20 +192,27 @@ theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "가나다순"
 
-[node name="SplitRow" type="HBoxContainer" parent="."]
+[node name="SplitRow" type="HBoxContainer" parent="." unique_id=574160711]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="SpeciesGridPanel" type="PanelContainer" parent="SplitRow"]
+[node name="SpeciesGridPanel" type="PanelContainer" parent="SplitRow" unique_id=1002400428]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_inner_panel")
 
-[node name="SpeciesScrollContainer" type="ScrollContainer" parent="SplitRow/SpeciesGridPanel"]
+[node name="SpeciesScrMargin" type="MarginContainer" parent="SplitRow/SpeciesGridPanel" unique_id=720488982]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="SpeciesScrollContainer" type="ScrollContainer" parent="SplitRow/SpeciesGridPanel/SpeciesScrMargin" unique_id=1934949569]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -209,7 +220,7 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="GridPadding" type="MarginContainer" parent="SplitRow/SpeciesGridPanel/SpeciesScrollContainer"]
+[node name="GridPadding" type="MarginContainer" parent="SplitRow/SpeciesGridPanel/SpeciesScrMargin/SpeciesScrollContainer" unique_id=290447585]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 8
@@ -217,7 +228,7 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 6
 
-[node name="SpeciesCardsGrid" type="GridContainer" parent="SplitRow/SpeciesGridPanel/SpeciesScrollContainer/GridPadding"]
+[node name="SpeciesCardsGrid" type="GridContainer" parent="SplitRow/SpeciesGridPanel/SpeciesScrMargin/SpeciesScrollContainer/GridPadding" unique_id=891088145]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -225,25 +236,32 @@ theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 14
 columns = 3
 
-[node name="SpeciesPreviewPanel" type="PanelContainer" parent="SplitRow"]
+[node name="SpeciesPreviewPanel" type="PanelContainer" parent="SplitRow" unique_id=1466916484]
 unique_name_in_owner = true
-clip_contents = true
 custom_minimum_size = Vector2(440, 0)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_preview_panel")
 
-[node name="PreviewVBox" type="VBoxContainer" parent="SplitRow/SpeciesPreviewPanel"]
+[node name="PreviewVBoxMargin" type="MarginContainer" parent="SplitRow/SpeciesPreviewPanel" unique_id=742773831]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 20
+
+[node name="PreviewVBox" type="VBoxContainer" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin" unique_id=1168893593]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="EmblemHost" type="Control" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox"]
+[node name="EmblemHost" type="Control" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=1963749279]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="SpeciesEmblemBand" type="TextureRect" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox/EmblemHost"]
+[node name="SpeciesEmblemBand" type="TextureRect" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost" unique_id=2147062182]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -254,7 +272,7 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Center" type="CenterContainer" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox/EmblemHost"]
+[node name="Center" type="CenterContainer" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost" unique_id=1614306506]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -263,12 +281,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="EmblemFrame" type="Control" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox/EmblemHost/Center"]
+[node name="EmblemFrame" type="Control" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center" unique_id=1627618748]
 custom_minimum_size = Vector2(118, 118)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="SpeciesEmblemBack" type="Panel" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox/EmblemHost/Center/EmblemFrame"]
+[node name="SpeciesEmblemBack" type="Panel" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=331078463]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -283,7 +301,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_emblem_back")
 
-[node name="SpeciesPreviewIconRect" type="TextureRect" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox/EmblemHost/Center/EmblemFrame"]
+[node name="SpeciesPreviewIconRect" type="TextureRect" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=451162625]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -300,7 +318,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SpeciesPreviewIconLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox/EmblemHost/Center/EmblemFrame"]
+[node name="SpeciesPreviewIconLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=1408541323]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -313,7 +331,7 @@ text = "🏛"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RingOverlay" type="TextureRect" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox/EmblemHost/Center/EmblemFrame"]
+[node name="RingOverlay" type="TextureRect" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=2063892422]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -325,62 +343,62 @@ texture = ExtResource("4_emblem_ring")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SpeciesPreviewHeaderLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox"]
+[node name="SpeciesPreviewHeaderLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=626716111]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.72, 0.42, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 18
-text = "✦ 선택된 수호 종족 프리뷰"
+text = " ✦ 선택된 수호 종족 프리뷰"
 autowrap_mode = 3
 
-[node name="SpeciesPreviewNameLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox"]
+[node name="SpeciesPreviewNameLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=480330020]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.88, 0.52, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 28
-text = "인간"
+text = " 인간"
 autowrap_mode = 3
 
-[node name="SpeciesPreviewStatusLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox"]
+[node name="SpeciesPreviewStatusLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=796502682]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.58, 0.88, 0.64, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 18
-text = "해금됨 (선택 가능)"
+text = "  해금됨 (선택 가능)"
 autowrap_mode = 3
 
-[node name="PreviewDivider" type="ColorRect" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox"]
+[node name="PreviewDivider" type="ColorRect" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=1357036430]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 color = Color(0.78, 0.64, 0.32, 0.35)
 
-[node name="SpeciesPreviewTraitTitleLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox"]
+[node name="SpeciesPreviewTraitTitleLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=952282312]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 20
-text = "[특성 요약]"
+text = " [특성 요약]"
 autowrap_mode = 3
 
-[node name="SpeciesPreviewTraitBodyLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox"]
+[node name="SpeciesPreviewTraitBodyLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=1668977409]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 19
-text = "종족 특성 설명이 여기에 표시됩니다."
+text = " 종족 특성 설명이 여기에 표시됩니다."
 autowrap_mode = 3
 
-[node name="SpeciesPreviewSpecialtyLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBox"]
+[node name="SpeciesPreviewSpecialtyLabel" type="Label" parent="SplitRow/SpeciesPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=608463005]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.8, 0.62, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 17
-text = "특화 분야: -"
+text = " 특화 분야: -"
 autowrap_mode = 3

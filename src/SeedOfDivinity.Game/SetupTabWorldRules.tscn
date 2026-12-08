@@ -5,17 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://cce75fefi8h3e" path="res://Assets/Images/Ui/button_selected.png" id="3_btn_selected"]
 [ext_resource type="FontFile" uid="uid://c7telyl7fg0fp" path="res://Assets/Fonts/ChosunMyeongjo.ttf" id="4_font_kr"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
-content_margin_left = 14.0
-content_margin_top = 5.0
-content_margin_right = 14.0
-content_margin_bottom = 5.0
-texture = ExtResource("2_btn_normal")
-texture_margin_left = 16.0
-texture_margin_top = 12.0
-texture_margin_right = 16.0
-texture_margin_bottom = 12.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_selected"]
 content_margin_left = 14.0
 content_margin_top = 5.0
@@ -37,22 +26,17 @@ texture_margin_left = 44.0
 texture_margin_top = 44.0
 texture_margin_right = 44.0
 texture_margin_bottom = 44.0
-axis_stretch_horizontal = 0
-axis_stretch_vertical = 0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_line_edit_focus"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.14, 0.13, 0.09, 0.98)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.86, 0.44, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("2_btn_normal")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_line_edit"]
 content_margin_left = 10.0
@@ -68,7 +52,21 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[node name="SetupTabWorldRules" type="VBoxContainer"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_line_edit_focus"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.14, 0.13, 0.09, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.86, 0.44, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="SetupTabWorldRules" type="VBoxContainer" unique_id=1416624183]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -76,12 +74,17 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="TopBar" type="HBoxContainer" parent="."]
+[node name="TopBarMargin" type="MarginContainer" parent="." unique_id=1269113201]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="TopBar" type="HBoxContainer" parent="TopBarMargin" unique_id=586306838]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="WorldSectionTitleLabel" type="Label" parent="TopBar"]
+[node name="WorldSectionTitleLabel" type="Label" parent="TopBarMargin/TopBar" unique_id=1432699248]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
@@ -90,11 +93,11 @@ theme_override_font_sizes/font_size = 20
 text = "세계의 난이도, 규모, 경쟁 신의 수 및 시드를 설정하세요"
 vertical_alignment = 1
 
-[node name="TopSpacer" type="Control" parent="TopBar"]
+[node name="TopSpacer" type="Control" parent="TopBarMargin/TopBar" unique_id=1632267440]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BtnRandomWorldTab" type="Button" parent="TopBar"]
+[node name="BtnRandomWorldTab" type="Button" parent="TopBarMargin/TopBar" unique_id=1329042243]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 38)
 layout_mode = 2
@@ -106,23 +109,30 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "세계 규칙 랜덤"
 
-[node name="SplitRow" type="HBoxContainer" parent="."]
+[node name="SplitRow" type="HBoxContainer" parent="." unique_id=67523957]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="WorldRulesPanel" type="PanelContainer" parent="SplitRow"]
+[node name="WorldRulesPanel" type="PanelContainer" parent="SplitRow" unique_id=1189734594]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_preview_panel")
 
-[node name="RulesVBox" type="VBoxContainer" parent="SplitRow/WorldRulesPanel"]
+[node name="RuleVBoxMargin" type="MarginContainer" parent="SplitRow/WorldRulesPanel" unique_id=249066847]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="RulesVBox" type="VBoxContainer" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin" unique_id=1702611365]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="DifficultyGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RulesVBox"]
+[node name="DifficultyGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=123747474]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
@@ -130,12 +140,12 @@ theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 20
 text = "1. 난이도 선택 (초기 자원 및 경쟁 세력 자원 차등)"
 
-[node name="DifficultyRow" type="HBoxContainer" parent="SplitRow/WorldRulesPanel/RulesVBox"]
+[node name="DifficultyRow" type="HBoxContainer" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=1654571239]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BtnDiffMortal" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/DifficultyRow"]
+[node name="BtnDiffMortal" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/DifficultyRow" unique_id=1833264049]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
@@ -147,7 +157,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "필멸자의 시대 (쉬움)"
 
-[node name="BtnDiffDemigod" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/DifficultyRow"]
+[node name="BtnDiffDemigod" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/DifficultyRow" unique_id=1304877936]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
@@ -159,7 +169,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "반신의 시련 (보통)"
 
-[node name="BtnDiffTheomakhia" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/DifficultyRow"]
+[node name="BtnDiffTheomakhia" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/DifficultyRow" unique_id=1782453244]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
@@ -171,7 +181,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "신들의 전쟁 (어려움)"
 
-[node name="BtnDiffTwilight" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/DifficultyRow"]
+[node name="BtnDiffTwilight" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/DifficultyRow" unique_id=603271427]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
@@ -183,7 +193,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "황혼의 심연 (극악)"
 
-[node name="WorldSizeGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RulesVBox"]
+[node name="WorldSizeGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=286821527]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
@@ -191,12 +201,12 @@ theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 20
 text = "2. 월드 크기 (Map Size)"
 
-[node name="WorldSizeRow" type="HBoxContainer" parent="SplitRow/WorldRulesPanel/RulesVBox"]
+[node name="WorldSizeRow" type="HBoxContainer" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=462459965]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BtnSizeSmall" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/WorldSizeRow"]
+[node name="BtnSizeSmall" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/WorldSizeRow" unique_id=1230581719]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
@@ -208,7 +218,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "소형 (12 × 12)"
 
-[node name="BtnSizeStandard" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/WorldSizeRow"]
+[node name="BtnSizeStandard" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/WorldSizeRow" unique_id=443882241]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
@@ -220,7 +230,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "표준 (16 × 16)"
 
-[node name="BtnSizeLarge" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/WorldSizeRow"]
+[node name="BtnSizeLarge" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/WorldSizeRow" unique_id=1303068264]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
@@ -232,7 +242,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "대형 (24 × 24)"
 
-[node name="RivalCountGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RulesVBox"]
+[node name="RivalCountGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=70386103]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
@@ -240,12 +250,12 @@ theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 20
 text = "3. 경쟁 NPC 신의 수 (Rival Gods)"
 
-[node name="RivalCountRow" type="HBoxContainer" parent="SplitRow/WorldRulesPanel/RulesVBox"]
+[node name="RivalCountRow" type="HBoxContainer" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=676676339]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BtnRival1" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/RivalCountRow"]
+[node name="BtnRival1" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/RivalCountRow" unique_id=1722100203]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 42)
 layout_mode = 2
@@ -257,7 +267,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "1명"
 
-[node name="BtnRival2" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/RivalCountRow"]
+[node name="BtnRival2" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/RivalCountRow" unique_id=1465942418]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 42)
 layout_mode = 2
@@ -269,7 +279,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "2명"
 
-[node name="BtnRival3" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/RivalCountRow"]
+[node name="BtnRival3" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/RivalCountRow" unique_id=971385611]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 42)
 layout_mode = 2
@@ -281,7 +291,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "3명"
 
-[node name="BtnRival4" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/RivalCountRow"]
+[node name="BtnRival4" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/RivalCountRow" unique_id=1209052917]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 42)
 layout_mode = 2
@@ -293,7 +303,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "4명"
 
-[node name="BtnRival5" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/RivalCountRow"]
+[node name="BtnRival5" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/RivalCountRow" unique_id=109835092]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 42)
 layout_mode = 2
@@ -305,7 +315,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "5명"
 
-[node name="MapSeedGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RulesVBox"]
+[node name="MapSeedGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=478752188]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
@@ -313,26 +323,26 @@ theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 20
 text = "4. 세계의 씨앗 (World Seed)"
 
-[node name="SeedRow" type="HBoxContainer" parent="SplitRow/WorldRulesPanel/RulesVBox"]
+[node name="SeedRow" type="HBoxContainer" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=250541834]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="MapSeedInput" type="LineEdit" parent="SplitRow/WorldRulesPanel/RulesVBox/SeedRow"]
+[node name="MapSeedInput" type="LineEdit" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/SeedRow" unique_id=1874305985]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 40)
 layout_mode = 2
-theme_override_colors/caret_color = Color(1, 0.88, 0.48, 1)
 theme_override_colors/font_color = Color(0.96, 0.92, 0.8, 1)
+theme_override_colors/caret_color = Color(1, 0.88, 0.48, 1)
 theme_override_colors/selection_color = Color(0.78, 0.62, 0.24, 0.45)
 theme_override_font_sizes/font_size = 19
-theme_override_styles/focus = SubResource("StyleBoxFlat_line_edit_focus")
 theme_override_styles/normal = SubResource("StyleBoxFlat_line_edit")
+theme_override_styles/focus = SubResource("StyleBoxFlat_line_edit_focus")
 text = "20261129"
 max_length = 12
 context_menu_enabled = false
 select_all_on_focus = true
 
-[node name="BtnRandomMapSeed" type="Button" parent="SplitRow/WorldRulesPanel/RulesVBox/SeedRow"]
+[node name="BtnRandomMapSeed" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/SeedRow" unique_id=91246705]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 40)
 layout_mode = 2
@@ -343,39 +353,49 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "시드 무작위 생성"
 
-[node name="WorldPreviewPanel" type="PanelContainer" parent="SplitRow"]
+[node name="WorldPreviewPanel" type="PanelContainer" parent="SplitRow" unique_id=354991213]
 unique_name_in_owner = true
-clip_contents = true
 custom_minimum_size = Vector2(440, 0)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_preview_panel")
 
-[node name="PreviewVBox" type="VBoxContainer" parent="SplitRow/WorldPreviewPanel"]
+[node name="PreviewVBOxMargin" type="MarginContainer" parent="SplitRow/WorldPreviewPanel" unique_id=1512933726]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PreviewVBox" type="VBoxContainer" parent="SplitRow/WorldPreviewPanel/PreviewVBOxMargin" unique_id=275880046]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="WorldPreviewHeaderLabel" type="Label" parent="SplitRow/WorldPreviewPanel/PreviewVBox"]
+[node name="WorldPreviewHeaderLabel" type="Label" parent="SplitRow/WorldPreviewPanel/PreviewVBOxMargin/PreviewVBox" unique_id=2022691845]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.97, 0.86, 0.5, 1)
 theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 24
-text = "✦ 세계 창조 종합 브리핑"
+text = " ✦ 세계 창조 종합 브리핑"
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="PreviewDivider" type="ColorRect" parent="SplitRow/WorldPreviewPanel/PreviewVBox"]
+[node name="PreviewDivider" type="ColorRect" parent="SplitRow/WorldPreviewPanel/PreviewVBOxMargin/PreviewVBox" unique_id=489536886]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 color = Color(0.78, 0.64, 0.32, 0.35)
 
-[node name="WorldPreviewBodyLabel" type="Label" parent="SplitRow/WorldPreviewPanel/PreviewVBox"]
+[node name="WorldPreviewBodyLabel" type="Label" parent="SplitRow/WorldPreviewPanel/PreviewVBOxMargin/PreviewVBox" unique_id=1968801619]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
 theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 19
-text = "세계 창조 요약 정보가 여기에 표시됩니다."
+text = " 세계 창조 요약 정보가 여기에 표시됩니다."
+horizontal_alignment = 1
 autowrap_mode = 3
