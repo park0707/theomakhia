@@ -11,10 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://catwld6v2h5ys" path="res://SetupTabWorldRules.tscn" id="10_tab_world"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_main_frame"]
-content_margin_left = 32.0
-content_margin_top = 22.0
-content_margin_right = 32.0
-content_margin_bottom = 22.0
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
 texture = ExtResource("2_temple_frame")
 texture_margin_left = 44.0
 texture_margin_top = 44.0
@@ -76,12 +76,18 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_main_frame")
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="HeaderRow" type="HBoxContainer" parent="MainFrame/RootVBox" unique_id=1266994762]
+[node name="HeaderMargin" type="MarginContainer" parent="MainFrame/RootVBox" unique_id=591470121]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="MainFrame/RootVBox/HeaderMargin" unique_id=1266994762]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="BtnSetupBackToMenu" type="Button" parent="MainFrame/RootVBox/HeaderRow" unique_id=594219334]
+[node name="BtnSetupBackToMenu" type="Button" parent="MainFrame/RootVBox/HeaderMargin/HeaderRow" unique_id=594219334]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
@@ -92,7 +98,7 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "◀ 메인 메뉴로"
 
-[node name="SetupTitleLabel" type="Label" parent="MainFrame/RootVBox/HeaderRow" unique_id=1583907141]
+[node name="SetupTitleLabel" type="Label" parent="MainFrame/RootVBox/HeaderMargin/HeaderRow" unique_id=1583907141]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -102,20 +108,25 @@ theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/font = ExtResource("6_font_kr")
 theme_override_font_sizes/font_size = 28
-text = "✦   세계 창조 (NEW GAME)   ✦"
+text = "✦   세계 창조   ✦"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HeaderRightSpacer" type="Control" parent="MainFrame/RootVBox/HeaderRow" unique_id=1611048024]
+[node name="HeaderRightSpacer" type="Control" parent="MainFrame/RootVBox/HeaderMargin/HeaderRow" unique_id=1611048024]
 custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 
-[node name="TopicTabBar" type="HBoxContainer" parent="MainFrame/RootVBox" unique_id=1948892774]
+[node name="TopicTabMargin" type="MarginContainer" parent="MainFrame/RootVBox" unique_id=1801220455]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="TopicTabBar" type="HBoxContainer" parent="MainFrame/RootVBox/TopicTabMargin" unique_id=1948892774]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="BtnTabDivinity" type="Button" parent="MainFrame/RootVBox/TopicTabBar" unique_id=104685264]
+[node name="BtnTabDivinity" type="Button" parent="MainFrame/RootVBox/TopicTabMargin/TopicTabBar" unique_id=104685264]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 48)
 layout_mode = 2
@@ -127,7 +138,7 @@ theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "1. 신격 및 진명"
 
-[node name="BtnTabSpecies" type="Button" parent="MainFrame/RootVBox/TopicTabBar" unique_id=1726485438]
+[node name="BtnTabSpecies" type="Button" parent="MainFrame/RootVBox/TopicTabMargin/TopicTabBar" unique_id=1726485438]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 48)
 layout_mode = 2
@@ -139,7 +150,7 @@ theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "2. 수호 종족"
 
-[node name="BtnTabWorld" type="Button" parent="MainFrame/RootVBox/TopicTabBar" unique_id=17292428]
+[node name="BtnTabWorld" type="Button" parent="MainFrame/RootVBox/TopicTabMargin/TopicTabBar" unique_id=17292428]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 48)
 layout_mode = 2
@@ -164,6 +175,7 @@ size_flags_vertical = 3
 
 [node name="TabViewDivinity" parent="MainFrame/RootVBox/ContentHost" unique_id=331570307 instance=ExtResource("8_tab_divinity")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [node name="TabViewSpecies" parent="MainFrame/RootVBox/ContentHost" unique_id=2137956535 instance=ExtResource("9_tab_species")]
@@ -182,12 +194,18 @@ layout_mode = 2
 mouse_filter = 2
 color = Color(0.82, 0.68, 0.34, 0.45)
 
-[node name="FooterRow" type="HBoxContainer" parent="MainFrame/RootVBox" unique_id=147793229]
+[node name="FooterMargin" type="MarginContainer" parent="MainFrame/RootVBox" unique_id=1418609256]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="FooterRow" type="HBoxContainer" parent="MainFrame/RootVBox/FooterMargin" unique_id=147793229]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="SetupFooterSummaryLabel" type="Label" parent="MainFrame/RootVBox/FooterRow" unique_id=799739391]
+[node name="SetupFooterSummaryLabel" type="Label" parent="MainFrame/RootVBox/FooterMargin/FooterRow" unique_id=799739391]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -198,7 +216,7 @@ text = "진명: [아르케]  |  신격: [전쟁의 신]  |  종족: [인간]"
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="BtnSetupAllRandom" type="Button" parent="MainFrame/RootVBox/FooterRow" unique_id=1303542158]
+[node name="BtnSetupAllRandom" type="Button" parent="MainFrame/RootVBox/FooterMargin/FooterRow" unique_id=1303542158]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(210, 48)
 layout_mode = 2
@@ -209,7 +227,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "전부 랜덤"
 
-[node name="BtnSetupStartGame" type="Button" parent="MainFrame/RootVBox/FooterRow" unique_id=959177014]
+[node name="BtnSetupStartGame" type="Button" parent="MainFrame/RootVBox/FooterMargin/FooterRow" unique_id=959177014]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 48)
 layout_mode = 2

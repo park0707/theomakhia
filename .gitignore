@@ -40,3 +40,6 @@ steam_appid.txt
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Local daily work logs (not uploaded to GitHub)
+WorkLogs/
