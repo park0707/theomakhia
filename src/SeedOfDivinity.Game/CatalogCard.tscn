@@ -4,15 +4,83 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_normal"]
 bg_color = Color(0.02, 0.025, 0.04, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.42, 0.38, 0.3, 0.65)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.44, 0.28, 0.48)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Shader" id="Shader_card_scrim"]
+code = "shader_type canvas_item;
+
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;
+}
+
+void fragment() {
+	float bottom_grad = smoothstep(0.30, 0.84, UV.y);
+	vec2 edge = abs(UV - vec2(0.5)) * 2.0;
+	float vignette = smoothstep(0.68, 1.04, max(edge.x, edge.y)) * 0.18;
+	float alpha = clamp(bottom_grad * v_modulate.a + vignette, 0.0, 0.94);
+
+	float gold_line = exp(-pow((UV.y - 0.66) * 38.0, 2.0)) * clamp(1.0 - abs(UV.x - 0.5) * 1.5, 0.0, 1.0);
+	vec3 rgb = mix(v_modulate.rgb, vec3(0.94, 0.78, 0.40), gold_line * 0.20 * v_modulate.a);
+
+	COLOR = vec4(rgb, alpha);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_card_scrim"]
+shader = SubResource("Shader_card_scrim")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_badge"]
+bg_color = Color(0.04, 0.05, 0.085, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.86, 0.72, 0.38, 0.72)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 4
+
+[sub_resource type="Shader" id="Shader_circular_medallion"]
+code = "shader_type canvas_item;
+
+uniform float crop_scale : hint_range(0.45, 1.0) = 0.68;
+uniform float rim_strength : hint_range(0.0, 1.0) = 0.32;
+
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;
+}
+
+void fragment() {
+	vec2 centered = UV - vec2(0.5);
+	float dist = length(centered);
+	float alpha_mask = 1.0 - smoothstep(0.455, 0.495, dist);
+	vec2 sample_uv = clamp(vec2(0.5) + centered * crop_scale, vec2(0.0), vec2(1.0));
+	vec4 tex = texture(TEXTURE, sample_uv);
+	float rim = smoothstep(0.40, 0.47, dist) * alpha_mask * rim_strength;
+	vec3 final_rgb = mix(tex.rgb, vec3(0.96, 0.82, 0.46), rim);
+	COLOR = vec4(final_rgb, tex.a * alpha_mask) * v_modulate;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_circular_medallion"]
+shader = SubResource("Shader_circular_medallion")
+shader_parameter/crop_scale = 0.68
+shader_parameter/rim_strength = 0.32
 
 [node name="CatalogCard" type="Button" unique_id=1150750622]
 custom_minimum_size = Vector2(260, 132)
@@ -31,10 +99,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = -2.0
-offset_bottom = -2.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -43,65 +111,83 @@ stretch_mode = 6
 
 [node name="DimOverlay" type="ColorRect" parent="." unique_id=450280689]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_card_scrim")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = -2.0
-offset_bottom = -2.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.015, 0.02, 0.04, 0.68)
+color = Color(0.015, 0.022, 0.045, 0.88)
 
-[node name="OverlayContent" type="VBoxContainer" parent="." unique_id=830992426]
+[node name="OverlayContent" type="MarginContainer" parent="." unique_id=830992426]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 6
-alignment = 1
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 9
 
-[node name="IconCenter" type="CenterContainer" parent="OverlayContent" unique_id=2038099144]
+[node name="BottomAlignVBox" type="VBoxContainer" parent="OverlayContent" unique_id=1894012351]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="OverlayContent/BottomAlignVBox" unique_id=1928374615]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="IconBadge" type="PanelContainer" parent="OverlayContent/BottomAlignVBox/TitleRow" unique_id=2038099144]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon_badge")
+
+[node name="IconCenter" type="CenterContainer" parent="OverlayContent/BottomAlignVBox/TitleRow/IconBadge" unique_id=1442910388]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="CardIconRect" type="TextureRect" parent="OverlayContent/IconCenter" unique_id=1733057684]
+[node name="CardIconRect" type="TextureRect" parent="OverlayContent/BottomAlignVBox/TitleRow/IconBadge/IconCenter" unique_id=1733057684]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(54, 54)
+material = SubResource("ShaderMaterial_circular_medallion")
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CardIconLabel" type="Label" parent="OverlayContent/IconCenter" unique_id=69669937]
+[node name="CardIconLabel" type="Label" parent="OverlayContent/BottomAlignVBox/TitleRow/IconBadge/IconCenter" unique_id=69669937]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 15
 text = "✦"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CardNameLabel" type="Label" parent="OverlayContent" unique_id=1539461037]
+[node name="CardNameLabel" type="Label" parent="OverlayContent/BottomAlignVBox/TitleRow" unique_id=1539461037]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.92, 0.78, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/font = ExtResource("1_font_kr")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 20
 text = "신격 / 종족"
-horizontal_alignment = 1
 vertical_alignment = 1
+text_overrun_behavior = 3

@@ -40,18 +40,22 @@ public partial class NewGameSetupScreen : Control
     [Export]
     public PackedScene? CardScene { get; set; }
 
-    /// <summary>한국어 기본 서체입니다. 비워두면 <c>ChosunMyeongjo.ttf</c>를 자동 로드합니다.</summary>
+    /// <summary>한국어 기본 서체입니다. 비워두면 시작 화면과 동일한 <c>ChosunMyeongjo.ttf</c>를 자동 로드합니다.</summary>
     [Export]
     public Font? KoreanFont { get; set; }
 
-    /// <summary>영문 표시 서체입니다. 비워두면 <c>Cinzel-Bold.ttf</c>를 자동 로드합니다.</summary>
+    /// <summary>본문·컨트롤 보조 서체입니다. 비워두면 <see cref="KoreanFont"/>(<c>ChosunMyeongjo.ttf</c>)로 통일됩니다.</summary>
+    [Export]
+    public Font? KoreanBodyFont { get; set; }
+
+    /// <summary>영문 타이틀 표시 서체입니다. 비워두면 <c>Cinzel-Bold.ttf</c>를 자동 로드합니다.</summary>
     [Export]
     public Font? EnglishDisplayFont { get; set; }
 
     [ExportGroup("2. 카드 오버레이 및 시각 연출 설정")]
-    /// <summary>카드를 선택하거나 마우스를 올렸을 때 배경 이미지를 어둡게 눌러주는 암막 불투명도입니다.</summary>
-    [Export(PropertyHint.Range, "0.2,0.95,0.02")]
-    public float CardDimAlpha { get; set; } = 0.68f;
+    /// <summary>카드를 선택하거나 마우스를 올렸을 때 하단 그라데이션 스크림의 최대 불투명도입니다.</summary>
+    [Export(PropertyHint.Range, "0.2,0.98,0.02")]
+    public float CardDimAlpha { get; set; } = 0.86f;
 
     /// <summary>카드 마우스 호버 확대 배율입니다. (기본값 1.0 = 영역 및 배경 이미지 크기 완전 고정)</summary>
     [Export(PropertyHint.Range, "1.0,1.10,0.005")]
@@ -258,6 +262,7 @@ public partial class NewGameSetupScreen : Control
     private void InitializeFonts()
     {
         KoreanFont ??= GD.Load<Font>("res://Assets/Fonts/ChosunMyeongjo.ttf");
+        KoreanBodyFont ??= KoreanFont;
         EnglishDisplayFont ??= GD.Load<Font>("res://Assets/Fonts/Cinzel-Bold.ttf");
 
         if (EnglishDisplayFont != null && KoreanFont != null)
@@ -362,7 +367,7 @@ public partial class NewGameSetupScreen : Control
         // 시그널 연결
         if (_btnSetupBackToMenu != null)
         {
-            StyleSetupButton(_btnSetupBackToMenu, isSelected: false);
+            StyleFilterPillButton(_btnSetupBackToMenu, isSelected: false);
             _btnSetupBackToMenu.Pressed += ReturnToMainMenu;
         }
 
@@ -386,7 +391,7 @@ public partial class NewGameSetupScreen : Control
         }
         if (_btnSetupStartGame != null)
         {
-            StyleSetupButton(_btnSetupStartGame, isSelected: true);
+            StyleSetupButton(_btnSetupStartGame, isSelected: false);
             _btnSetupStartGame.Pressed += OnSetupStartGamePressed;
         }
 
@@ -406,12 +411,12 @@ public partial class NewGameSetupScreen : Control
 
         if (_btnRandomTrueName != null)
         {
-            StyleSetupButton(_btnRandomTrueName, isSelected: false);
+            StyleFilterPillButton(_btnRandomTrueName, isSelected: false);
             _btnRandomTrueName.Pressed += OnRandomTrueNamePressed;
         }
         if (_btnRandomDivinityTab != null)
         {
-            StyleSetupButton(_btnRandomDivinityTab, isSelected: true);
+            StyleSetupButton(_btnRandomDivinityTab, isSelected: false);
             _btnRandomDivinityTab.Pressed += OnRandomDivinityTabPressed;
         }
 
@@ -423,7 +428,7 @@ public partial class NewGameSetupScreen : Control
 
         if (_btnRandomSpeciesTab != null)
         {
-            StyleSetupButton(_btnRandomSpeciesTab, isSelected: true);
+            StyleSetupButton(_btnRandomSpeciesTab, isSelected: false);
             _btnRandomSpeciesTab.Pressed += OnRandomSpeciesTabPressed;
         }
 
@@ -435,7 +440,7 @@ public partial class NewGameSetupScreen : Control
 
         if (_btnRandomWorldTab != null)
         {
-            StyleSetupButton(_btnRandomWorldTab, isSelected: true);
+            StyleSetupButton(_btnRandomWorldTab, isSelected: false);
             _btnRandomWorldTab.Pressed += OnRandomWorldTabPressed;
         }
 
@@ -451,7 +456,7 @@ public partial class NewGameSetupScreen : Control
 
         if (_btnRandomMapSeed != null)
         {
-            StyleSetupButton(_btnRandomMapSeed, isSelected: false);
+            StyleFilterPillButton(_btnRandomMapSeed, isSelected: false);
             _btnRandomMapSeed.Pressed += () =>
             {
                 _newGameConfig.MapSeed = (ulong)_setupRng.NextInt(10000000, 99999999);
@@ -779,21 +784,22 @@ public partial class NewGameSetupScreen : Control
     private void RefreshAllSetupTabsUi()
     {
         bool isEn = string.Equals(_currentLanguage, "en", StringComparison.OrdinalIgnoreCase);
-        Font? activeFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? displayFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? bodyFont = isEn ? _englishWithKoreanFallback : (KoreanBodyFont ?? KoreanFont);
 
-        ApplyButtonTextAndFont(_btnSetupBackToMenu, GetLocalizedString("setup.back_to_menu"), activeFont);
-        ApplyLabelTextAndFont(_setupTitleLabel, $"✦   {GetLocalizedString("setup.title")}   ✦", activeFont);
+        ApplyButtonTextAndFont(_btnSetupBackToMenu, GetLocalizedString("setup.back_to_menu"), bodyFont);
+        ApplyLabelTextAndFont(_setupTitleLabel, GetLocalizedString("setup.title"), displayFont);
 
-        ApplyButtonTextAndFont(_btnTabDivinity, GetLocalizedString("setup.tab_divinity"), activeFont);
-        ApplyButtonTextAndFont(_btnTabSpecies, GetLocalizedString("setup.tab_species"), activeFont);
-        ApplyButtonTextAndFont(_btnTabWorld, GetLocalizedString("setup.tab_world"), activeFont);
+        ApplyButtonTextAndFont(_btnTabDivinity, GetLocalizedString("setup.tab_divinity"), displayFont);
+        ApplyButtonTextAndFont(_btnTabSpecies, GetLocalizedString("setup.tab_species"), displayFont);
+        ApplyButtonTextAndFont(_btnTabWorld, GetLocalizedString("setup.tab_world"), displayFont);
 
         StyleSetupButton(_btnTabDivinity, isSelected: _activeSetupTab == SetupTab.DivinityAndName);
         StyleSetupButton(_btnTabSpecies, isSelected: _activeSetupTab == SetupTab.Species);
         StyleSetupButton(_btnTabWorld, isSelected: _activeSetupTab == SetupTab.WorldRules);
 
-        ApplyButtonTextAndFont(_btnSetupAllRandom, GetLocalizedString("setup.btn_all_random"), activeFont);
-        ApplyButtonTextAndFont(_btnSetupStartGame, GetLocalizedString("setup.btn_start_game"), activeFont);
+        ApplyButtonTextAndFont(_btnSetupAllRandom, GetLocalizedString("setup.btn_all_random"), bodyFont);
+        ApplyButtonTextAndFont(_btnSetupStartGame, GetLocalizedString("setup.btn_start_game"), displayFont);
 
         RefreshDivinityTabUi();
         RefreshSpeciesTabUi();
@@ -804,11 +810,12 @@ public partial class NewGameSetupScreen : Control
     private void RefreshDivinityTabUi()
     {
         bool isEn = string.Equals(_currentLanguage, "en", StringComparison.OrdinalIgnoreCase);
-        Font? activeFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? displayFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? bodyFont = isEn ? _englishWithKoreanFallback : (KoreanBodyFont ?? KoreanFont);
 
-        ApplyLabelTextAndFont(_trueNameTitleLabel, GetLocalizedString("setup.true_name_label"), activeFont);
-        ApplyButtonTextAndFont(_btnRandomTrueName, GetLocalizedString("setup.btn_random_name"), activeFont);
-        ApplyButtonTextAndFont(_btnRandomDivinityTab, GetLocalizedString("setup.btn_random_divinity_tab"), activeFont);
+        ApplyLabelTextAndFont(_trueNameTitleLabel, GetLocalizedString("setup.true_name_label"), bodyFont);
+        ApplyButtonTextAndFont(_btnRandomTrueName, GetLocalizedString("setup.btn_random_name"), bodyFont);
+        ApplyButtonTextAndFont(_btnRandomDivinityTab, GetLocalizedString("setup.btn_random_divinity_tab"), bodyFont);
 
         if (_trueNameInput != null && _trueNameInput.Text != _newGameConfig.GodTrueName)
         {
@@ -817,21 +824,21 @@ public partial class NewGameSetupScreen : Control
             _isSyncingSetupUi = false;
         }
 
-        ApplyLabelTextAndFont(_godFilterLabel, GetLocalizedString("setup.filter_label"), activeFont);
-        ApplyButtonTextAndFont(_btnGodFilterAll, GetLocalizedString("setup.filter_all"), activeFont);
-        ApplyButtonTextAndFont(_btnGodFilterUnlocked, GetLocalizedString("setup.filter_unlocked"), activeFont);
-        ApplyButtonTextAndFont(_btnGodFilterLocked, GetLocalizedString("setup.filter_locked"), activeFont);
+        ApplyLabelTextAndFont(_godFilterLabel, GetLocalizedString("setup.filter_label"), bodyFont);
+        ApplyButtonTextAndFont(_btnGodFilterAll, GetLocalizedString("setup.filter_all"), bodyFont);
+        ApplyButtonTextAndFont(_btnGodFilterUnlocked, GetLocalizedString("setup.filter_unlocked"), bodyFont);
+        ApplyButtonTextAndFont(_btnGodFilterLocked, GetLocalizedString("setup.filter_locked"), bodyFont);
 
-        StyleSetupButton(_btnGodFilterAll, isSelected: _godFilterMode == UnlockFilterMode.All);
-        StyleSetupButton(_btnGodFilterUnlocked, isSelected: _godFilterMode == UnlockFilterMode.UnlockedOnly);
-        StyleSetupButton(_btnGodFilterLocked, isSelected: _godFilterMode == UnlockFilterMode.LockedOnly);
+        StyleFilterPillButton(_btnGodFilterAll, isSelected: _godFilterMode == UnlockFilterMode.All);
+        StyleFilterPillButton(_btnGodFilterUnlocked, isSelected: _godFilterMode == UnlockFilterMode.UnlockedOnly);
+        StyleFilterPillButton(_btnGodFilterLocked, isSelected: _godFilterMode == UnlockFilterMode.LockedOnly);
 
-        ApplyLabelTextAndFont(_godSortLabel, GetLocalizedString("setup.sort_label"), activeFont);
-        ApplyButtonTextAndFont(_btnGodSortDefault, GetLocalizedString("setup.sort_default"), activeFont);
-        ApplyButtonTextAndFont(_btnGodSortAlpha, GetLocalizedString("setup.sort_alpha"), activeFont);
+        ApplyLabelTextAndFont(_godSortLabel, GetLocalizedString("setup.sort_label"), bodyFont);
+        ApplyButtonTextAndFont(_btnGodSortDefault, GetLocalizedString("setup.sort_default"), bodyFont);
+        ApplyButtonTextAndFont(_btnGodSortAlpha, GetLocalizedString("setup.sort_alpha"), bodyFont);
 
-        StyleSetupButton(_btnGodSortDefault, isSelected: _godSortMode == CatalogSortMode.DefaultOrder);
-        StyleSetupButton(_btnGodSortAlpha, isSelected: _godSortMode == CatalogSortMode.Alphabetical);
+        StyleFilterPillButton(_btnGodSortDefault, isSelected: _godSortMode == CatalogSortMode.DefaultOrder);
+        StyleFilterPillButton(_btnGodSortAlpha, isSelected: _godSortMode == CatalogSortMode.Alphabetical);
 
         if (_godCardsGrid != null)
         {
@@ -860,7 +867,7 @@ public partial class NewGameSetupScreen : Control
                     isUnlocked: god.IsUnlocked,
                     isSelectedForPlay: isSelectedForPlay,
                     isInspected: isInspected,
-                    font: activeFont,
+                    font: displayFont,
                     iconSymbol: GetCardIconSymbol(god.IconSymbol, god.IsUnlocked, god.Visibility),
                     accentColor: GetGodAccentColor(god),
                     cardBgTexture: hideArt ? null : LoadCachedTexture($"res://Assets/Images/Gods/card_{god.Id}.png"),
@@ -897,7 +904,7 @@ public partial class NewGameSetupScreen : Control
         var previewGod = _godCatalog.FirstOrDefault(g => string.Equals(g.Id, _inspectedGodId, StringComparison.OrdinalIgnoreCase))
                          ?? _godCatalog.First(g => string.Equals(g.Id, _newGameConfig.SelectedGodId, StringComparison.OrdinalIgnoreCase));
 
-        ApplyLabelTextAndFont(_godPreviewHeaderLabel, GetLocalizedString("setup.preview_divinity_header"), activeFont);
+        ApplyLabelTextAndFont(_godPreviewHeaderLabel, GetLocalizedString("setup.preview_divinity_header"), bodyFont);
         bool hidePreviewGodArt = !previewGod.IsUnlocked && previewGod.Visibility == UnlockVisibility.HiddenMystery;
         UpdatePreviewEmblem(
             _godPreviewIconLabel,
@@ -909,38 +916,39 @@ public partial class NewGameSetupScreen : Control
             previewGod.IsUnlocked,
             hidePreviewGodArt ? null : LoadCachedTexture($"res://Assets/Images/Gods/icon_{previewGod.Id}.png"));
 
-        ApplyLabelTextAndFont(_godPreviewNameLabel, previewGod.GetDisplayName(_currentLanguage), activeFont);
-        ApplyLabelTextAndFont(_godPreviewStatusLabel, previewGod.GetUnlockConditionText(_currentLanguage), activeFont);
+        ApplyLabelTextAndFont(_godPreviewNameLabel, previewGod.GetDisplayName(_currentLanguage), displayFont);
+        ApplyLabelTextAndFont(_godPreviewStatusLabel, previewGod.GetUnlockConditionText(_currentLanguage), bodyFont);
         _godPreviewStatusLabel?.AddThemeColorOverride("font_color", previewGod.IsUnlocked ? new Color(0.58f, 0.88f, 0.64f) : new Color(0.95f, 0.62f, 0.52f));
 
-        ApplyLabelTextAndFont(_godPreviewTraitTitleLabel, GetLocalizedString("setup.preview_trait_title"), activeFont);
-        ApplyLabelTextAndFont(_godPreviewTraitBodyLabel, previewGod.GetTraitPreview(_currentLanguage), activeFont);
-        ApplyLabelTextAndFont(_godPreviewPowerLabel, $"{GetLocalizedString("setup.preview_starting_power")}: {previewGod.GetStartingPower(_currentLanguage)}", activeFont);
+        ApplyLabelTextAndFont(_godPreviewTraitTitleLabel, GetLocalizedString("setup.preview_trait_title"), displayFont);
+        ApplyLabelTextAndFont(_godPreviewTraitBodyLabel, previewGod.GetTraitPreview(_currentLanguage), bodyFont);
+        ApplyLabelTextAndFont(_godPreviewPowerLabel, $"{GetLocalizedString("setup.preview_starting_power")}: {previewGod.GetStartingPower(_currentLanguage)}", bodyFont);
     }
 
     private void RefreshSpeciesTabUi()
     {
         bool isEn = string.Equals(_currentLanguage, "en", StringComparison.OrdinalIgnoreCase);
-        Font? activeFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? displayFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? bodyFont = isEn ? _englishWithKoreanFallback : (KoreanBodyFont ?? KoreanFont);
 
-        ApplyLabelTextAndFont(_speciesSectionTitleLabel, GetLocalizedString("setup.species_section_title"), activeFont);
-        ApplyButtonTextAndFont(_btnRandomSpeciesTab, GetLocalizedString("setup.btn_random_species_tab"), activeFont);
+        ApplyLabelTextAndFont(_speciesSectionTitleLabel, GetLocalizedString("setup.species_section_title"), bodyFont);
+        ApplyButtonTextAndFont(_btnRandomSpeciesTab, GetLocalizedString("setup.btn_random_species_tab"), bodyFont);
 
-        ApplyLabelTextAndFont(_speciesFilterLabel, GetLocalizedString("setup.filter_label"), activeFont);
-        ApplyButtonTextAndFont(_btnSpeciesFilterAll, GetLocalizedString("setup.filter_all"), activeFont);
-        ApplyButtonTextAndFont(_btnSpeciesFilterUnlocked, GetLocalizedString("setup.filter_unlocked"), activeFont);
-        ApplyButtonTextAndFont(_btnSpeciesFilterLocked, GetLocalizedString("setup.filter_locked"), activeFont);
+        ApplyLabelTextAndFont(_speciesFilterLabel, GetLocalizedString("setup.filter_label"), bodyFont);
+        ApplyButtonTextAndFont(_btnSpeciesFilterAll, GetLocalizedString("setup.filter_all"), bodyFont);
+        ApplyButtonTextAndFont(_btnSpeciesFilterUnlocked, GetLocalizedString("setup.filter_unlocked"), bodyFont);
+        ApplyButtonTextAndFont(_btnSpeciesFilterLocked, GetLocalizedString("setup.filter_locked"), bodyFont);
 
-        StyleSetupButton(_btnSpeciesFilterAll, isSelected: _speciesFilterMode == UnlockFilterMode.All);
-        StyleSetupButton(_btnSpeciesFilterUnlocked, isSelected: _speciesFilterMode == UnlockFilterMode.UnlockedOnly);
-        StyleSetupButton(_btnSpeciesFilterLocked, isSelected: _speciesFilterMode == UnlockFilterMode.LockedOnly);
+        StyleFilterPillButton(_btnSpeciesFilterAll, isSelected: _speciesFilterMode == UnlockFilterMode.All);
+        StyleFilterPillButton(_btnSpeciesFilterUnlocked, isSelected: _speciesFilterMode == UnlockFilterMode.UnlockedOnly);
+        StyleFilterPillButton(_btnSpeciesFilterLocked, isSelected: _speciesFilterMode == UnlockFilterMode.LockedOnly);
 
-        ApplyLabelTextAndFont(_speciesSortLabel, GetLocalizedString("setup.sort_label"), activeFont);
-        ApplyButtonTextAndFont(_btnSpeciesSortDefault, GetLocalizedString("setup.sort_default"), activeFont);
-        ApplyButtonTextAndFont(_btnSpeciesSortAlpha, GetLocalizedString("setup.sort_alpha"), activeFont);
+        ApplyLabelTextAndFont(_speciesSortLabel, GetLocalizedString("setup.sort_label"), bodyFont);
+        ApplyButtonTextAndFont(_btnSpeciesSortDefault, GetLocalizedString("setup.sort_default"), bodyFont);
+        ApplyButtonTextAndFont(_btnSpeciesSortAlpha, GetLocalizedString("setup.sort_alpha"), bodyFont);
 
-        StyleSetupButton(_btnSpeciesSortDefault, isSelected: _speciesSortMode == CatalogSortMode.DefaultOrder);
-        StyleSetupButton(_btnSpeciesSortAlpha, isSelected: _speciesSortMode == CatalogSortMode.Alphabetical);
+        StyleFilterPillButton(_btnSpeciesSortDefault, isSelected: _speciesSortMode == CatalogSortMode.DefaultOrder);
+        StyleFilterPillButton(_btnSpeciesSortAlpha, isSelected: _speciesSortMode == CatalogSortMode.Alphabetical);
 
         if (_speciesCardsGrid != null)
         {
@@ -970,7 +978,7 @@ public partial class NewGameSetupScreen : Control
                     isUnlocked: sp.IsUnlocked,
                     isSelectedForPlay: isSelectedForPlay,
                     isInspected: isInspected,
-                    font: activeFont,
+                    font: displayFont,
                     iconSymbol: GetCardIconSymbol(sp.IconSymbol, sp.IsUnlocked, sp.Visibility),
                     accentColor: GetSpeciesAccentColor(sp),
                     cardBgTexture: hideArt ? null : LoadCachedTexture($"res://Assets/Images/Species/card_{speciesKey}.png"),
@@ -1007,7 +1015,7 @@ public partial class NewGameSetupScreen : Control
         var previewSpecies = _speciesCatalog.FirstOrDefault(s => s.Species == _inspectedSpecies)
                              ?? _speciesCatalog.First(s => s.Species == _newGameConfig.SelectedSpecies);
 
-        ApplyLabelTextAndFont(_speciesPreviewHeaderLabel, GetLocalizedString("setup.preview_species_header"), activeFont);
+        ApplyLabelTextAndFont(_speciesPreviewHeaderLabel, GetLocalizedString("setup.preview_species_header"), bodyFont);
         bool hidePreviewSpeciesArt = !previewSpecies.IsUnlocked && previewSpecies.Visibility == UnlockVisibility.HiddenMystery;
         string previewSpeciesKey = previewSpecies.Species.ToString().ToLowerInvariant();
         UpdatePreviewEmblem(
@@ -1020,32 +1028,33 @@ public partial class NewGameSetupScreen : Control
             previewSpecies.IsUnlocked,
             hidePreviewSpeciesArt ? null : LoadCachedTexture($"res://Assets/Images/Species/icon_{previewSpeciesKey}.png"));
 
-        ApplyLabelTextAndFont(_speciesPreviewNameLabel, previewSpecies.GetDisplayName(_currentLanguage), activeFont);
-        ApplyLabelTextAndFont(_speciesPreviewStatusLabel, previewSpecies.GetUnlockConditionText(_currentLanguage), activeFont);
+        ApplyLabelTextAndFont(_speciesPreviewNameLabel, previewSpecies.GetDisplayName(_currentLanguage), displayFont);
+        ApplyLabelTextAndFont(_speciesPreviewStatusLabel, previewSpecies.GetUnlockConditionText(_currentLanguage), bodyFont);
         _speciesPreviewStatusLabel?.AddThemeColorOverride("font_color", previewSpecies.IsUnlocked ? new Color(0.58f, 0.88f, 0.64f) : new Color(0.95f, 0.62f, 0.52f));
 
-        ApplyLabelTextAndFont(_speciesPreviewTraitTitleLabel, GetLocalizedString("setup.preview_trait_title"), activeFont);
-        ApplyLabelTextAndFont(_speciesPreviewTraitBodyLabel, previewSpecies.GetTraitPreview(_currentLanguage), activeFont);
-        ApplyLabelTextAndFont(_speciesPreviewSpecialtyLabel, previewSpecies.GetSpecialtySummary(_currentLanguage), activeFont);
+        ApplyLabelTextAndFont(_speciesPreviewTraitTitleLabel, GetLocalizedString("setup.preview_trait_title"), displayFont);
+        ApplyLabelTextAndFont(_speciesPreviewTraitBodyLabel, previewSpecies.GetTraitPreview(_currentLanguage), bodyFont);
+        ApplyLabelTextAndFont(_speciesPreviewSpecialtyLabel, previewSpecies.GetSpecialtySummary(_currentLanguage), bodyFont);
     }
 
     private void RefreshWorldTabUi()
     {
         bool isEn = string.Equals(_currentLanguage, "en", StringComparison.OrdinalIgnoreCase);
-        Font? activeFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? displayFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? bodyFont = isEn ? _englishWithKoreanFallback : (KoreanBodyFont ?? KoreanFont);
 
-        ApplyLabelTextAndFont(_worldSectionTitleLabel, GetLocalizedString("setup.world_section_title"), activeFont);
-        ApplyButtonTextAndFont(_btnRandomWorldTab, GetLocalizedString("setup.btn_random_world_tab"), activeFont);
+        ApplyLabelTextAndFont(_worldSectionTitleLabel, GetLocalizedString("setup.world_section_title"), bodyFont);
+        ApplyButtonTextAndFont(_btnRandomWorldTab, GetLocalizedString("setup.btn_random_world_tab"), bodyFont);
 
-        ApplyLabelTextAndFont(_difficultyGroupLabel, GetLocalizedString("setup.difficulty_label"), activeFont);
+        ApplyLabelTextAndFont(_difficultyGroupLabel, GetLocalizedString("setup.difficulty_label"), displayFont);
         foreach (var (level, btn) in _difficultyButtons)
         {
             var preset = NewGameSetupCatalog.GetDifficultyPreset(level);
-            ApplyButtonTextAndFont(btn, preset.GetName(_currentLanguage), activeFont);
-            StyleSetupButton(btn, isSelected: _newGameConfig.Difficulty == level);
+            ApplyButtonTextAndFont(btn, preset.GetName(_currentLanguage), bodyFont);
+            StyleFilterPillButton(btn, isSelected: _newGameConfig.Difficulty == level);
         }
 
-        ApplyLabelTextAndFont(_worldSizeGroupLabel, GetLocalizedString("setup.world_size_label"), activeFont);
+        ApplyLabelTextAndFont(_worldSizeGroupLabel, GetLocalizedString("setup.world_size_label"), displayFont);
         foreach (var (sizePreset, btn) in _worldSizeButtons)
         {
             string key = sizePreset switch
@@ -1054,20 +1063,20 @@ public partial class NewGameSetupScreen : Control
                 WorldSizePreset.Large => "setup.size_large",
                 _ => "setup.size_standard"
             };
-            ApplyButtonTextAndFont(btn, GetLocalizedString(key), activeFont);
-            StyleSetupButton(btn, isSelected: _newGameConfig.WorldSize == sizePreset);
+            ApplyButtonTextAndFont(btn, GetLocalizedString(key), bodyFont);
+            StyleFilterPillButton(btn, isSelected: _newGameConfig.WorldSize == sizePreset);
         }
 
-        ApplyLabelTextAndFont(_rivalCountGroupLabel, GetLocalizedString("setup.rival_count_label"), activeFont);
+        ApplyLabelTextAndFont(_rivalCountGroupLabel, GetLocalizedString("setup.rival_count_label"), displayFont);
         foreach (var (count, btn) in _rivalCountButtons)
         {
             string label = isEn ? $"{count} God{(count > 1 ? "s" : "")}" : $"{count}명";
-            ApplyButtonTextAndFont(btn, label, activeFont);
-            StyleSetupButton(btn, isSelected: _newGameConfig.RivalGodCount == count);
+            ApplyButtonTextAndFont(btn, label, bodyFont);
+            StyleFilterPillButton(btn, isSelected: _newGameConfig.RivalGodCount == count);
         }
 
-        ApplyLabelTextAndFont(_mapSeedGroupLabel, GetLocalizedString("setup.seed_label"), activeFont);
-        ApplyButtonTextAndFont(_btnRandomMapSeed, GetLocalizedString("setup.btn_random_seed"), activeFont);
+        ApplyLabelTextAndFont(_mapSeedGroupLabel, GetLocalizedString("setup.seed_label"), displayFont);
+        ApplyButtonTextAndFont(_btnRandomMapSeed, GetLocalizedString("setup.btn_random_seed"), bodyFont);
 
         if (_mapSeedInput != null && _mapSeedInput.Text != _newGameConfig.MapSeed.ToString())
         {
@@ -1080,7 +1089,8 @@ public partial class NewGameSetupScreen : Control
     private void RefreshSetupFooterAndWorldPreview()
     {
         bool isEn = string.Equals(_currentLanguage, "en", StringComparison.OrdinalIgnoreCase);
-        Font? activeFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? displayFont = isEn ? _englishWithKoreanFallback : KoreanFont;
+        Font? bodyFont = isEn ? _englishWithKoreanFallback : (KoreanBodyFont ?? KoreanFont);
 
         var selectedGod = _godCatalog.FirstOrDefault(g => string.Equals(g.Id, _newGameConfig.SelectedGodId, StringComparison.OrdinalIgnoreCase)) ?? _godCatalog[0];
         var selectedSpecies = _speciesCatalog.FirstOrDefault(s => s.Species == _newGameConfig.SelectedSpecies) ?? _speciesCatalog[0];
@@ -1089,18 +1099,18 @@ public partial class NewGameSetupScreen : Control
         string trueName = string.IsNullOrWhiteSpace(_newGameConfig.GodTrueName) ? "—" : _newGameConfig.GodTrueName.Trim();
 
         string footerText = isEn
-            ? $"True Name: [{trueName}]  |  Divinity: [{selectedGod.NameEn}]  |  Species: [{selectedSpecies.NameEn}]  |  Difficulty: [{diffPreset.NameEn}]  |  Map: [{mapLen}×{mapLen}, {_newGameConfig.RivalGodCount} Rivals]"
-            : $"진명: [{trueName}]  |  신격: [{selectedGod.NameKo}]  |  종족: [{selectedSpecies.NameKo}]  |  난이도: [{diffPreset.NameKo}]  |  월드: [{mapLen}×{mapLen}, 경쟁 신 {_newGameConfig.RivalGodCount}명]";
+            ? $"True Name: {trueName}   ·   Divinity: {selectedGod.NameEn}   ·   Species: {selectedSpecies.NameEn}   ·   Difficulty: {diffPreset.NameEn}   ·   Map: {mapLen}×{mapLen} ({_newGameConfig.RivalGodCount} Rivals)"
+            : $"진명: {trueName}   ·   신격: {selectedGod.NameKo}   ·   종족: {selectedSpecies.NameKo}   ·   난이도: {diffPreset.NameKo}   ·   월드: {mapLen}×{mapLen} (경쟁 신 {_newGameConfig.RivalGodCount}명)";
 
-        ApplyLabelTextAndFont(_setupFooterSummaryLabel, footerText, activeFont);
-        ApplyLabelTextAndFont(_worldPreviewHeaderLabel, GetLocalizedString("setup.world_preview_header"), activeFont);
+        ApplyLabelTextAndFont(_setupFooterSummaryLabel, footerText, bodyFont);
+        ApplyLabelTextAndFont(_worldPreviewHeaderLabel, GetLocalizedString("setup.world_preview_header"), displayFont);
 
         int rivalPercent = diffPreset.RivalResourceMultiplierPermille / 10;
         string worldSummary = isEn
             ? $"• True Name : {trueName}\n" +
               $"• Divinity  : {selectedGod.NameEn}\n" +
               $"• Species   : {selectedSpecies.NameEn}\n\n" +
-              $"[{diffPreset.NameEn}]\n" +
+              $"{diffPreset.NameEn}\n" +
               $"{diffPreset.DescriptionEn}\n\n" +
               $"• Starting Divinity : {diffPreset.PlayerInitialCurrentDivinity} / {diffPreset.PlayerInitialMaxDivinity}\n" +
               $"• Starting Followers: {diffPreset.PlayerInitialFollowers}\n" +
@@ -1110,7 +1120,7 @@ public partial class NewGameSetupScreen : Control
             : $"• 신의 진명 : {trueName}\n" +
               $"• 선택 신격 : {selectedGod.NameKo}\n" +
               $"• 수호 종족 : {selectedSpecies.NameKo}\n\n" +
-              $"[{diffPreset.NameKo}]\n" +
+              $"{diffPreset.NameKo}\n" +
               $"{diffPreset.DescriptionKo}\n\n" +
               $"• 초기 보유 신성력 : {diffPreset.PlayerInitialCurrentDivinity} / {diffPreset.PlayerInitialMaxDivinity}\n" +
               $"• 초기 시작 신도   : {diffPreset.PlayerInitialFollowers}명\n" +
@@ -1118,7 +1128,7 @@ public partial class NewGameSetupScreen : Control
               $"• 월드 크기 및 시드: {mapLen} × {mapLen} (시드: {_newGameConfig.MapSeed})\n" +
               $"• 경쟁 NPC 신의 수 : {_newGameConfig.RivalGodCount}명";
 
-        ApplyLabelTextAndFont(_worldPreviewBodyLabel, worldSummary, activeFont);
+        ApplyLabelTextAndFont(_worldPreviewBodyLabel, worldSummary, bodyFont);
     }
 
     /// <summary>
@@ -1140,37 +1150,38 @@ public partial class NewGameSetupScreen : Control
         Button btn = CardScene?.InstantiateOrNull<Button>() ?? CreateFallbackCardButton();
         btn.Text = string.Empty;
 
-        // 상시 2px 고정 테두리 및 순수 블랙 배경 (크기 흔들림 방지 + 이미지 미보유 시 검은 화면만 노출)
+        // 상시 고정 두께 테두리 및 옵시디언 블랙 배경 (크기 흔들림 방지 + 선택/호버 시 세련된 금빛 글로우)
+        int borderW = isSelectedForPlay ? 2 : 1;
         var normalBox = new StyleBoxFlat
         {
-            BgColor = new Color(0.02f, 0.025f, 0.04f, 1.0f),
+            BgColor = new Color(0.02f, 0.025f, 0.045f, 1.0f),
             BorderColor = isSelectedForPlay
-                ? new Color(1.0f, 0.84f, 0.38f, 1.0f)
+                ? new Color(0.96f, 0.80f, 0.38f, 0.98f)
                 : (isInspected
-                    ? new Color(0.82f, 0.70f, 0.38f, 0.90f)
-                    : (isUnlocked ? new Color(0.42f, 0.38f, 0.30f, 0.65f) : new Color(0.24f, 0.24f, 0.28f, 0.55f))),
-            BorderWidthLeft = 2,
-            BorderWidthTop = 2,
-            BorderWidthRight = 2,
-            BorderWidthBottom = 2,
-            CornerRadiusTopLeft = 4,
-            CornerRadiusTopRight = 4,
-            CornerRadiusBottomLeft = 4,
-            CornerRadiusBottomRight = 4
+                    ? new Color(0.82f, 0.70f, 0.38f, 0.82f)
+                    : (isUnlocked ? new Color(0.52f, 0.44f, 0.28f, 0.45f) : new Color(0.24f, 0.25f, 0.30f, 0.42f))),
+            BorderWidthLeft = borderW,
+            BorderWidthTop = borderW,
+            BorderWidthRight = borderW,
+            BorderWidthBottom = borderW,
+            CornerRadiusTopLeft = 6,
+            CornerRadiusTopRight = 6,
+            CornerRadiusBottomLeft = 6,
+            CornerRadiusBottomRight = 6
         };
 
         var hoverBox = (StyleBoxFlat)normalBox.Duplicate();
         hoverBox.BorderColor = isUnlocked
-            ? new Color(1.0f, 0.88f, 0.46f, 1.0f)
-            : new Color(0.55f, 0.52f, 0.46f, 0.75f);
+            ? new Color(0.98f, 0.86f, 0.48f, 0.98f)
+            : new Color(0.55f, 0.52f, 0.46f, 0.72f);
 
         if (isSelectedForPlay)
         {
-            normalBox.ShadowColor = new Color(1.0f, 0.80f, 0.32f, 0.35f);
+            normalBox.ShadowColor = new Color(0.96f, 0.78f, 0.32f, 0.30f);
             normalBox.ShadowSize = 8;
         }
-        hoverBox.ShadowColor = isUnlocked ? new Color(1.0f, 0.82f, 0.38f, 0.38f) : new Color(0.5f, 0.5f, 0.6f, 0.16f);
-        hoverBox.ShadowSize = isUnlocked ? 10 : 5;
+        hoverBox.ShadowColor = isUnlocked ? new Color(0.96f, 0.80f, 0.36f, 0.32f) : new Color(0.5f, 0.5f, 0.6f, 0.14f);
+        hoverBox.ShadowSize = isUnlocked ? 9 : 4;
 
         btn.AddThemeStyleboxOverride("normal", normalBox);
         btn.AddThemeStyleboxOverride("hover", hoverBox);
@@ -1249,36 +1260,61 @@ public partial class NewGameSetupScreen : Control
         SetOverlayVisible(isHovered: false);
 
         Tween? hoverTween = null;
+        Tween? artGlowTween = null;
         if (CardHoverScale > 1.0f)
         {
             btn.Resized += () => btn.PivotOffset = btn.Size * 0.5f;
         }
 
-        void AnimateCardScale(float target)
+        Color idleArtSelfModulate = isSelectedForPlay
+            ? new Color(1.04f, 1.02f, 1.0f, 1.0f)
+            : new Color(0.95f, 0.95f, 0.97f, 1.0f);
+        if (bgArt != null)
         {
-            if (CardHoverScale <= 1.0f || !btn.IsInsideTree())
+            bgArt.SelfModulate = idleArtSelfModulate;
+        }
+
+        void AnimateCardHover(bool hovered)
+        {
+            if (!btn.IsInsideTree())
             {
                 return;
             }
 
-            hoverTween?.Kill();
-            hoverTween = btn.CreateTween();
-            hoverTween.SetTrans(Tween.TransitionType.Cubic);
-            hoverTween.SetEase(Tween.EaseType.Out);
-            hoverTween.TweenProperty(btn, "scale", new Vector2(target, target), CardHoverDuration);
+            if (bgArt != null && isUnlocked)
+            {
+                artGlowTween?.Kill();
+                artGlowTween = btn.CreateTween();
+                artGlowTween.SetTrans(Tween.TransitionType.Cubic);
+                artGlowTween.SetEase(Tween.EaseType.Out);
+                Color targetMod = hovered
+                    ? new Color(1.08f, 1.06f, 1.02f, 1.0f)
+                    : idleArtSelfModulate;
+                artGlowTween.TweenProperty(bgArt, "self_modulate", targetMod, CardHoverDuration);
+            }
+
+            if (CardHoverScale > 1.0f)
+            {
+                float target = hovered ? CardHoverScale : 1.0f;
+                hoverTween?.Kill();
+                hoverTween = btn.CreateTween();
+                hoverTween.SetTrans(Tween.TransitionType.Cubic);
+                hoverTween.SetEase(Tween.EaseType.Out);
+                hoverTween.TweenProperty(btn, "scale", new Vector2(target, target), CardHoverDuration);
+            }
         }
 
         btn.MouseEntered += () =>
         {
             PlayHoverSound();
             SetOverlayVisible(isHovered: true);
-            AnimateCardScale(CardHoverScale);
+            AnimateCardHover(hovered: true);
         };
 
         btn.MouseExited += () =>
         {
             SetOverlayVisible(isHovered: false);
-            AnimateCardScale(1.0f);
+            AnimateCardHover(hovered: false);
         };
 
         return btn;
@@ -1400,6 +1436,8 @@ public partial class NewGameSetupScreen : Control
                 ContentMarginRight = 14,
                 ContentMarginTop = 5,
                 ContentMarginBottom = 5,
+                AxisStretchHorizontal = StyleBoxTexture.AxisStretchMode.TileFit,
+                AxisStretchVertical = StyleBoxTexture.AxisStretchMode.TileFit,
                 ModulateColor = modulate
             };
 
@@ -1415,6 +1453,70 @@ public partial class NewGameSetupScreen : Control
         button.AddThemeColorOverride("font_shadow_color", new Color(0.0f, 0.0f, 0.0f, 0.92f));
         button.AddThemeConstantOverride("shadow_offset_x", 1);
         button.AddThemeConstantOverride("shadow_offset_y", 2);
+    }
+
+    /// <summary>
+    /// 필터·정렬·보조 토글 버튼을 현대적인 옵시디언-골드 필(Pill) 스타일로 렌더링하여
+    /// 메인 탭·주요 액션 버튼과의 시각적 위계를 명확히 분리합니다.
+    /// </summary>
+    private static void StyleFilterPillButton(Button? button, bool isSelected)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        var normalBox = new StyleBoxFlat
+        {
+            BgColor = isSelected
+                ? new Color(0.17f, 0.135f, 0.075f, 0.94f)
+                : new Color(0.055f, 0.07f, 0.115f, 0.82f),
+            BorderColor = isSelected
+                ? new Color(0.92f, 0.76f, 0.38f, 0.92f)
+                : new Color(0.50f, 0.44f, 0.32f, 0.38f),
+            BorderWidthLeft = 1,
+            BorderWidthTop = 1,
+            BorderWidthRight = 1,
+            BorderWidthBottom = 1,
+            CornerRadiusTopLeft = 5,
+            CornerRadiusTopRight = 5,
+            CornerRadiusBottomLeft = 5,
+            CornerRadiusBottomRight = 5,
+            ContentMarginLeft = 12,
+            ContentMarginRight = 12,
+            ContentMarginTop = 3,
+            ContentMarginBottom = 3
+        };
+
+        if (isSelected)
+        {
+            normalBox.ShadowColor = new Color(0.92f, 0.74f, 0.30f, 0.20f);
+            normalBox.ShadowSize = 6;
+        }
+
+        var hoverBox = (StyleBoxFlat)normalBox.Duplicate();
+        hoverBox.BgColor = isSelected
+            ? new Color(0.22f, 0.17f, 0.095f, 0.98f)
+            : new Color(0.17f, 0.135f, 0.075f, 0.95f);
+        hoverBox.BorderColor = new Color(0.95f, 0.80f, 0.42f, 0.94f);
+        hoverBox.ShadowColor = new Color(0.92f, 0.74f, 0.30f, 0.22f);
+        hoverBox.ShadowSize = 6;
+
+        var pressedBox = (StyleBoxFlat)normalBox.Duplicate();
+        pressedBox.BgColor = new Color(0.14f, 0.11f, 0.065f, 0.98f);
+        pressedBox.BorderColor = new Color(0.98f, 0.84f, 0.46f, 1.0f);
+
+        button.AddThemeStyleboxOverride("normal", normalBox);
+        button.AddThemeStyleboxOverride("hover", hoverBox);
+        button.AddThemeStyleboxOverride("pressed", pressedBox);
+        button.AddThemeStyleboxOverride("focus", normalBox);
+
+        button.AddThemeColorOverride("font_color", isSelected ? new Color(0.99f, 0.91f, 0.62f) : new Color(0.84f, 0.87f, 0.93f));
+        button.AddThemeColorOverride("font_hover_color", new Color(1.0f, 0.94f, 0.68f));
+        button.AddThemeColorOverride("font_pressed_color", new Color(1.0f, 0.88f, 0.50f));
+        button.AddThemeColorOverride("font_shadow_color", new Color(0.0f, 0.0f, 0.0f, 0.85f));
+        button.AddThemeConstantOverride("shadow_offset_x", 1);
+        button.AddThemeConstantOverride("shadow_offset_y", 1);
     }
 
     private static void UpdatePreviewEmblem(
@@ -1720,78 +1822,78 @@ public partial class NewGameSetupScreen : Control
     {
         _i18nTable["ko"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            ["setup.back_to_menu"] = "◀ 메인 메뉴로",
-            ["setup.title"] = "세계 창조 (NEW GAME)",
+            ["setup.back_to_menu"] = "← 메인 메뉴",
+            ["setup.title"] = "세계 창조",
             ["setup.tab_divinity"] = "1. 신격 및 진명",
             ["setup.tab_species"] = "2. 수호 종족",
             ["setup.tab_world"] = "3. 세계 규칙",
-            ["setup.true_name_label"] = "신으로서의 진명:",
+            ["setup.true_name_label"] = "신으로서의 진명",
             ["setup.btn_random_name"] = "진명 랜덤",
             ["setup.btn_random_divinity_tab"] = "신격·진명 랜덤",
             ["setup.btn_random_species_tab"] = "수호 종족 랜덤",
             ["setup.btn_random_world_tab"] = "세계 규칙 랜덤",
-            ["setup.filter_label"] = "해금 필터:",
+            ["setup.filter_label"] = "필터",
             ["setup.filter_all"] = "전체 보기",
-            ["setup.filter_unlocked"] = "해금된 것만",
-            ["setup.filter_locked"] = "해금되지 않은 것만",
-            ["setup.sort_label"] = "정렬:",
+            ["setup.filter_unlocked"] = "해금됨",
+            ["setup.filter_locked"] = "미해금",
+            ["setup.sort_label"] = "정렬",
             ["setup.sort_default"] = "기본순",
             ["setup.sort_alpha"] = "가나다순",
-            ["setup.preview_divinity_header"] = "✦ 선택된 신격 프리뷰",
-            ["setup.preview_species_header"] = "✦ 선택된 수호 종족 프리뷰",
-            ["setup.preview_trait_title"] = "[특성 요약]",
+            ["setup.preview_divinity_header"] = "선택된 신격",
+            ["setup.preview_species_header"] = "선택된 수호 종족",
+            ["setup.preview_trait_title"] = "특성 요약",
             ["setup.preview_starting_power"] = "시작 권능",
-            ["setup.species_section_title"] = "수호할 필멸자 종족을 선택하세요 (미해금 클릭 시 해금 조건 확인)",
+            ["setup.species_section_title"] = "수호할 필멸자 종족을 선택하세요 (미해금 항목 클릭 시 해금 조건 확인)",
             ["setup.world_section_title"] = "세계의 난이도, 규모, 경쟁 신의 수 및 시드를 설정하세요",
-            ["setup.difficulty_label"] = "1. 난이도 선택 (초기 자원 및 경쟁 세력 자원 차등)",
-            ["setup.world_size_label"] = "2. 월드 크기 (Map Size)",
+            ["setup.difficulty_label"] = "1. 난이도 선택",
+            ["setup.world_size_label"] = "2. 월드 크기",
             ["setup.size_small"] = "소형 (12 × 12)",
             ["setup.size_standard"] = "표준 (16 × 16)",
             ["setup.size_large"] = "대형 (24 × 24)",
-            ["setup.rival_count_label"] = "3. 경쟁 NPC 신의 수 (Rival Gods)",
-            ["setup.seed_label"] = "4. 세계의 씨앗 (World Seed)",
+            ["setup.rival_count_label"] = "3. 경쟁 NPC 신의 수",
+            ["setup.seed_label"] = "4. 세계의 씨앗 (Seed)",
             ["setup.btn_random_seed"] = "시드 무작위 생성",
-            ["setup.world_preview_header"] = "✦ 세계 창조 종합 브리핑",
+            ["setup.world_preview_header"] = "세계 창조 브리핑",
             ["setup.btn_all_random"] = "전부 랜덤",
-            ["setup.btn_start_game"] = "✦ 창세 시작 ✦"
+            ["setup.btn_start_game"] = "창세 시작"
         };
 
         _i18nTable["en"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            ["setup.back_to_menu"] = "◀ BACK TO MENU",
-            ["setup.title"] = "WORLD CREATION (NEW GAME)",
+            ["setup.back_to_menu"] = "← MAIN MENU",
+            ["setup.title"] = "WORLD CREATION",
             ["setup.tab_divinity"] = "1. DIVINITY & TRUE NAME",
             ["setup.tab_species"] = "2. GUARDIAN SPECIES",
             ["setup.tab_world"] = "3. WORLD RULES",
-            ["setup.true_name_label"] = "True Name of Divinity:",
+            ["setup.true_name_label"] = "True Name of Divinity",
             ["setup.btn_random_name"] = "Random Name",
             ["setup.btn_random_divinity_tab"] = "Random God & Name",
             ["setup.btn_random_species_tab"] = "Random Species",
             ["setup.btn_random_world_tab"] = "Random World Rules",
-            ["setup.filter_label"] = "Filter:",
+            ["setup.filter_label"] = "Filter",
             ["setup.filter_all"] = "All",
-            ["setup.filter_unlocked"] = "Unlocked Only",
-            ["setup.filter_locked"] = "Locked Only",
-            ["setup.sort_label"] = "Sort:",
+            ["setup.filter_unlocked"] = "Unlocked",
+            ["setup.filter_locked"] = "Locked",
+            ["setup.sort_label"] = "Sort",
             ["setup.sort_default"] = "Default",
             ["setup.sort_alpha"] = "A - Z",
-            ["setup.preview_divinity_header"] = "✦ DIVINITY PREVIEW",
-            ["setup.preview_species_header"] = "✦ GUARDIAN SPECIES PREVIEW",
-            ["setup.preview_trait_title"] = "[Trait Summary]",
+            ["setup.preview_divinity_header"] = "SELECTED DIVINITY",
+            ["setup.preview_species_header"] = "GUARDIAN SPECIES",
+            ["setup.preview_trait_title"] = "TRAIT SUMMARY",
             ["setup.preview_starting_power"] = "Starting Power",
             ["setup.species_section_title"] = "Choose a mortal species to guide (Click locked entries to view conditions)",
             ["setup.world_section_title"] = "Configure world difficulty, map size, rival gods, and procedural seed",
-            ["setup.difficulty_label"] = "1. Difficulty (Adjusts Starting & Rival Resources)",
+            ["setup.difficulty_label"] = "1. Difficulty",
             ["setup.world_size_label"] = "2. World Map Size",
             ["setup.size_small"] = "Small (12 × 12)",
             ["setup.size_standard"] = "Standard (16 × 16)",
             ["setup.size_large"] = "Large (24 × 24)",
-            ["setup.rival_count_label"] = "3. Number of Rival NPC Gods",
+            ["setup.rival_count_label"] = "3. Rival NPC Gods",
             ["setup.seed_label"] = "4. World Map Seed",
             ["setup.btn_random_seed"] = "Randomize Seed",
-            ["setup.world_preview_header"] = "✦ WORLD CREATION BRIEFING",
+            ["setup.world_preview_header"] = "WORLD BRIEFING",
             ["setup.btn_all_random"] = "ALL RANDOM",
-            ["setup.btn_start_game"] = "✦ START CREATION ✦"
+            ["setup.btn_start_game"] = "START CREATION"
         };
 
         const string jsonPath = "res://Assets/Localization/main_menu_i18n.json";
@@ -1936,32 +2038,46 @@ public partial class NewGameSetupScreen : Control
 
         if (primary == null)
         {
-            return pretendard ?? noto;
+            return noto ?? pretendard;
         }
 
         var variation = new FontVariation { BaseFont = primary };
-        if (noto != null)
+        if (noto != null && !ReferenceEquals(primary, noto))
         {
             variation.Fallbacks.Add(noto);
         }
-        if (pretendard != null)
+        if (pretendard != null && !ReferenceEquals(primary, pretendard))
         {
             variation.Fallbacks.Add(pretendard);
         }
         return variation;
     }
 
+    /// <summary>
+    /// 컬러 만화풍 OS 이모지(<c>Segoe UI Emoji</c>) 대신 단색 고전 심볼 서체(<c>Segoe UI Symbol</c>)만 폴백으로 사용하여
+    /// 유화 배경 위에서 강조 색상(<c>accentColor</c>)으로 각인된 단색 금빛 문장처럼 보이도록 강제합니다.
+    /// </summary>
     private Font BuildSetupIconFont()
     {
         var iconFont = new SystemFont
         {
-            FontNames = ["Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "Apple Color Emoji"],
-            AllowSystemFallback = true
+            FontNames = ["Segoe UI Symbol", "Cambria Math", "Arial Unicode MS"],
+            AllowSystemFallback = false
         };
+        var fallbacks = new Godot.Collections.Array<Font>();
+        if (EnglishDisplayFont != null)
+        {
+            fallbacks.Add(EnglishDisplayFont);
+        }
         if (KoreanFont != null)
         {
-            iconFont.Fallbacks = [KoreanFont];
+            fallbacks.Add(KoreanFont);
         }
+        if (KoreanBodyFont != null)
+        {
+            fallbacks.Add(KoreanBodyFont);
+        }
+        iconFont.Fallbacks = fallbacks;
         return iconFont;
     }
 

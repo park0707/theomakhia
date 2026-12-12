@@ -10,6 +10,23 @@
 [ext_resource type="PackedScene" uid="uid://bfw4bdfjec50" path="res://SetupTabSpecies.tscn" id="9_tab_species"]
 [ext_resource type="PackedScene" uid="uid://catwld6v2h5ys" path="res://SetupTabWorldRules.tscn" id="10_tab_world"]
 
+[sub_resource type="Shader" id="Shader_setup_backdrop"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec2 centered = (UV - vec2(0.5)) * vec2(1.15, 1.0);
+	float radial = clamp(dot(centered, centered) * 1.45, 0.0, 1.0);
+	vec3 center_col = vec3(0.042, 0.056, 0.096);
+	vec3 edge_col = vec3(0.014, 0.020, 0.038);
+	float grain = fract(sin(dot(FRAGCOORD.xy, vec2(12.9898, 78.233))) * 43758.5453);
+	vec3 col = mix(center_col, edge_col, radial) + (grain - 0.5) * 0.014;
+	COLOR = vec4(col, 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_setup_backdrop"]
+shader = SubResource("Shader_setup_backdrop")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_main_frame"]
 content_margin_left = 40.0
 content_margin_top = 40.0
@@ -20,6 +37,8 @@ texture_margin_left = 44.0
 texture_margin_top = 44.0
 texture_margin_right = 44.0
 texture_margin_bottom = 44.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
 content_margin_left = 14.0
@@ -31,6 +50,8 @@ texture_margin_left = 16.0
 texture_margin_top = 12.0
 texture_margin_right = 16.0
 texture_margin_bottom = 12.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_selected"]
 content_margin_left = 14.0
@@ -42,6 +63,8 @@ texture_margin_left = 16.0
 texture_margin_top = 12.0
 texture_margin_right = 16.0
 texture_margin_bottom = 12.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
 
 [node name="NewGameSetup" type="Control" unique_id=113998678]
 layout_mode = 3
@@ -54,6 +77,7 @@ script = ExtResource("1_setup_script")
 CardScene = ExtResource("7_card_scene")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=203872077]
+material = SubResource("ShaderMaterial_setup_backdrop")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -94,21 +118,21 @@ layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("6_font_kr")
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
-text = "◀ 메인 메뉴로"
+text = "← 메인 메뉴"
 
 [node name="SetupTitleLabel" type="Label" parent="MainFrame/RootVBox/HeaderMargin/HeaderRow" unique_id=1583907141]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.97, 0.86, 0.5, 1)
+theme_override_colors/font_color = Color(0.96, 0.87, 0.56, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/font = ExtResource("6_font_kr")
 theme_override_font_sizes/font_size = 28
-text = "✦   세계 창조   ✦"
+text = "세계 창조"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -134,7 +158,7 @@ size_flags_horizontal = 3
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("6_font_kr")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
 text = "1. 신격 및 진명"
 
@@ -146,7 +170,7 @@ size_flags_horizontal = 3
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("6_font_kr")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "2. 수호 종족"
 
@@ -158,7 +182,7 @@ size_flags_horizontal = 3
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("6_font_kr")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "3. 세계 규칙"
 
@@ -209,10 +233,10 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.88, 0.9, 0.95, 1)
+theme_override_colors/font_color = Color(0.84, 0.87, 0.93, 1)
 theme_override_fonts/font = ExtResource("6_font_kr")
-theme_override_font_sizes/font_size = 17
-text = "진명: [아르케]  |  신격: [전쟁의 신]  |  종족: [인간]"
+theme_override_font_sizes/font_size = 18
+text = "진명: 아르케   ·   신격: 전쟁의 신   ·   종족: 인간"
 vertical_alignment = 1
 autowrap_mode = 3
 
@@ -223,7 +247,7 @@ layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("6_font_kr")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "전부 랜덤"
 
@@ -234,6 +258,6 @@ layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("6_font_kr")
-theme_override_font_sizes/font_size = 19
-theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
-text = "✦ 창세 시작 ✦"
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+text = "창세 시작"
