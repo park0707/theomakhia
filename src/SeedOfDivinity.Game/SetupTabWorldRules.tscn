@@ -226,7 +226,7 @@ mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
-text = "소형 (12 × 12)"
+text = "소형 (100 × 100)"
 
 [node name="BtnSizeStandard" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/WorldSizeRow" unique_id=443882241]
 unique_name_in_owner = true
@@ -238,7 +238,7 @@ mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_selected")
-text = "표준 (16 × 16)"
+text = "표준 (200 × 200)"
 
 [node name="BtnSizeLarge" type="Button" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox/WorldSizeRow" unique_id=1303068264]
 unique_name_in_owner = true
@@ -250,7 +250,7 @@ mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("4_font_kr")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
-text = "대형 (24 × 24)"
+text = "대형 (300 × 300)"
 
 [node name="RivalCountGroupLabel" type="Label" parent="SplitRow/WorldRulesPanel/RuleVBoxMargin/RulesVBox" unique_id=70386103]
 unique_name_in_owner = true

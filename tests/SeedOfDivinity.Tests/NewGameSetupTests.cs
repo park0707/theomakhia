@@ -182,7 +182,7 @@ public class NewGameSetupTests
             SelectedGodId = "god_thunder",
             SelectedSpecies = SpeciesType.Dwarf,
             Difficulty = DifficultyLevel.Theomakhia, // 어려움: 초기 신성력 850/1000, 신도 500, 경쟁 신 자원 125%
-            WorldSize = WorldSizePreset.Large,       // 대형: 24x24
+            WorldSize = WorldSizePreset.Large,       // 대형: 300x300
             RivalGodCount = 4,
             MapSeed = 77777777UL
         };
@@ -193,8 +193,8 @@ public class NewGameSetupTests
         Assert.Equal("크로노스", save.GodTrueName);
         Assert.Equal("god_thunder", save.SelectedGodId);
         Assert.Equal((int)SpeciesType.Dwarf, save.SelectedSpecies);
-        Assert.Equal(24, save.MapWidth);
-        Assert.Equal(24, save.MapHeight);
+        Assert.Equal(300, save.MapWidth);
+        Assert.Equal(300, save.MapHeight);
         Assert.Equal(850, save.CurrentDivinity);
         Assert.Equal(1000, save.MaxDivinity);
         Assert.Equal(500, save.FollowerCount);

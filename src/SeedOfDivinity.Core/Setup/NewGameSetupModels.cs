@@ -70,14 +70,14 @@ public enum DifficultyLevel
 /// </summary>
 public enum WorldSizePreset
 {
-    /// <summary>소형 (12x12)</summary>
-    Small = 12,
+    /// <summary>소형 (100x100)</summary>
+    Small = 100,
 
-    /// <summary>표준 (16x16 - 기본)</summary>
-    Standard = 16,
+    /// <summary>표준/중형 (200x200 - 기본)</summary>
+    Standard = 200,
 
-    /// <summary>대형 (24x24)</summary>
-    Large = 24
+    /// <summary>대형 (300x300)</summary>
+    Large = 300
 }
 
 /// <summary>
