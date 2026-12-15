@@ -193,13 +193,13 @@ mouse_filter = 2
 color = Color(0.82, 0.68, 0.34, 0.45)
 
 [node name="ContentHost" type="Control" parent="MainFrame/RootVBox" unique_id=1896213154]
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="TabViewDivinity" parent="MainFrame/RootVBox/ContentHost" unique_id=331570307 instance=ExtResource("8_tab_divinity")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 
 [node name="TabViewSpecies" parent="MainFrame/RootVBox/ContentHost" unique_id=2137956535 instance=ExtResource("9_tab_species")]

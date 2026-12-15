@@ -60,38 +60,71 @@ axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxTexture_inner_panel"]
-content_margin_left = 18.0
-content_margin_top = 18.0
-content_margin_right = 18.0
-content_margin_bottom = 18.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 bg_color = Color(0.032, 0.042, 0.072, 0.72)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.72, 0.60, 0.34, 0.28)
+border_color = Color(0.72, 0.6, 0.34, 0.28)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxTexture_preview_panel"]
-content_margin_left = 24.0
-content_margin_top = 22.0
-content_margin_right = 24.0
-content_margin_bottom = 22.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 bg_color = Color(0.042, 0.055, 0.092, 0.88)
 border_width_left = 1
 border_width_top = 2
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.84, 0.70, 0.38, 0.48)
+border_color = Color(0.84, 0.7, 0.38, 0.48)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 shadow_color = Color(0, 0, 0, 0.42)
 shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner_frame"]
+bg_color = Color(0.02, 0.025, 0.045, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="Shader" id="Shader_banner_scrim"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	float bottom_grad = smoothstep(0.45, 0.98, UV.y);
+	vec2 edge = abs(UV - vec2(0.5)) * 2.0;
+	float vignette = smoothstep(0.70, 1.05, max(edge.x, edge.y)) * 0.25;
+	float alpha = clamp(bottom_grad * 0.92 + vignette, 0.0, 0.96);
+
+	float gold_line = exp(-pow((UV.y - 0.985) * 90.0, 2.0)) * clamp(1.0 - abs(UV.x - 0.5) * 1.2, 0.0, 1.0);
+	vec3 rgb = mix(vec3(0.042, 0.055, 0.092), vec3(0.90, 0.75, 0.40), gold_line * 0.55);
+
+	COLOR = vec4(rgb, alpha);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_banner_scrim"]
+shader = SubResource("Shader_banner_scrim")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_emblem_back"]
+bg_color = Color(0.04, 0.05, 0.09, 0.96)
+corner_radius_top_left = 68
+corner_radius_top_right = 68
+corner_radius_bottom_right = 68
+corner_radius_bottom_left = 68
+shadow_color = Color(0, 0, 0, 0.72)
+shadow_size = 16
 
 [sub_resource type="Shader" id="Shader_circular_medallion"]
 code = "shader_type canvas_item;
@@ -121,15 +154,6 @@ void fragment() {
 shader = SubResource("Shader_circular_medallion")
 shader_parameter/crop_scale = 0.68
 shader_parameter/rim_strength = 0.28
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_emblem_back"]
-bg_color = Color(0.04, 0.05, 0.09, 0.92)
-corner_radius_top_left = 56
-corner_radius_top_right = 56
-corner_radius_bottom_right = 56
-corner_radius_bottom_left = 56
-shadow_color = Color(0.82, 0.7, 0.38, 0.35)
-shadow_size = 14
 
 [node name="SetupTabDivinity" type="VBoxContainer" unique_id=1312895594]
 anchors_preset = 15
@@ -290,27 +314,35 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 text = "가나다순"
 
-[node name="SplitRow" type="HBoxContainer" parent="." unique_id=793765871]
+[node name="SplitRowMargin" type="MarginContainer" parent="." unique_id=793765870]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="SplitRow" type="HBoxContainer" parent="SplitRowMargin" unique_id=793765871]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="GodGridPanel" type="PanelContainer" parent="SplitRow" unique_id=466720527]
+[node name="GodGridPanel" type="PanelContainer" parent="SplitRowMargin/SplitRow" unique_id=466720527]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_inner_panel")
 
-[node name="GodScrollCeenMargin" type="MarginContainer" parent="SplitRow/GodGridPanel" unique_id=61082498]
+[node name="GodScrollCeenMargin" type="MarginContainer" parent="SplitRowMargin/SplitRow/GodGridPanel" unique_id=61082498]
 layout_mode = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 
-[node name="GodScrollContainer" type="ScrollContainer" parent="SplitRow/GodGridPanel/GodScrollCeenMargin" unique_id=916391590]
+[node name="GodScrollContainer" type="ScrollContainer" parent="SplitRowMargin/SplitRow/GodGridPanel/GodScrollCeenMargin" unique_id=916391590]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -318,48 +350,59 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="GridPadding" type="MarginContainer" parent="SplitRow/GodGridPanel/GodScrollCeenMargin/GodScrollContainer" unique_id=1597669996]
+[node name="GridPadding" type="MarginContainer" parent="SplitRowMargin/SplitRow/GodGridPanel/GodScrollCeenMargin/GodScrollContainer" unique_id=1597669996]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 
-[node name="GodCardsGrid" type="GridContainer" parent="SplitRow/GodGridPanel/GodScrollCeenMargin/GodScrollContainer/GridPadding" unique_id=82794609]
+[node name="GodCardsGrid" type="GridContainer" parent="SplitRowMargin/SplitRow/GodGridPanel/GodScrollCeenMargin/GodScrollContainer/GridPadding" unique_id=82794609]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/h_separation = 14
-theme_override_constants/v_separation = 14
-columns = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2
 
-[node name="GodPreviewPanel" type="PanelContainer" parent="SplitRow" unique_id=1780840719]
+[node name="GodPreviewPanel" type="PanelContainer" parent="SplitRowMargin/SplitRow" unique_id=1780840719]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(440, 0)
+custom_minimum_size = Vector2(520, 0)
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_preview_panel")
 
-[node name="PreviewVBoxMargin" type="MarginContainer" parent="SplitRow/GodPreviewPanel" unique_id=2075428968]
+[node name="PreviewScrollContainer" type="ScrollContainer" parent="SplitRowMargin/SplitRow/GodPreviewPanel" unique_id=2075428968]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 20
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
 
-[node name="PreviewVBox" type="VBoxContainer" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin" unique_id=1120530240]
+[node name="PreviewVBox" type="VBoxContainer" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer" unique_id=1120530240]
 layout_mode = 2
-theme_override_constants/separation = 12
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
-[node name="EmblemHost" type="Control" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=289904963]
-custom_minimum_size = Vector2(0, 128)
+[node name="EmblemHost" type="Control" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox" unique_id=289904963]
+custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="GodEmblemBand" type="TextureRect" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost" unique_id=1434543336]
+[node name="BannerClip" type="Panel" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost" unique_id=1434543330]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 220.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner_frame")
+
+[node name="GodPreviewBgArt" type="TextureRect" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost/BannerClip" unique_id=1434543331]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -369,8 +412,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
+stretch_mode = 6
 
-[node name="Center" type="CenterContainer" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost" unique_id=483728835]
+[node name="BannerScrim" type="ColorRect" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost/BannerClip" unique_id=1434543332]
+material = SubResource("ShaderMaterial_banner_scrim")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -379,27 +424,48 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="EmblemFrame" type="Control" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center" unique_id=93149576]
-custom_minimum_size = Vector2(118, 118)
+[node name="GodEmblemBand" type="TextureRect" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost" unique_id=1434543336]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Center" type="CenterContainer" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost" unique_id=483728835]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="EmblemFrame" type="Control" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost/Center" unique_id=93149576]
+custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="GodEmblemBack" type="Panel" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=212836403]
+[node name="GodEmblemBack" type="Panel" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=212836403]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = 18.0
-offset_right = -18.0
-offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_emblem_back")
 
-[node name="GodPreviewIconRect" type="TextureRect" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=1255850579]
+[node name="GodPreviewIconRect" type="TextureRect" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=1255850579]
 unique_name_in_owner = true
 visible = false
 material = SubResource("ShaderMaterial_circular_medallion")
@@ -407,17 +473,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = 18.0
-offset_right = -18.0
-offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="GodPreviewIconLabel" type="Label" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=1363026474]
+[node name="GodPreviewIconLabel" type="Label" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=1363026474]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -425,56 +487,60 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 38
+theme_override_font_sizes/font_size = 48
 text = "⚔"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RingOverlay" type="TextureRect" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox/EmblemHost/Center/EmblemFrame" unique_id=869620640]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("4_emblem_ring")
-expand_mode = 1
-stretch_mode = 5
+[node name="PreviewTextMargin" type="MarginContainer" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox" unique_id=64768169]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
 
-[node name="GodPreviewHeaderLabel" type="Label" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=1124647291]
+[node name="TextVBox" type="VBoxContainer" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/PreviewTextMargin" unique_id=64768170]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="GodPreviewHeaderLabel" type="Label" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/PreviewTextMargin/TextVBox" unique_id=1124647291]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.68, 0.46, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 16
 text = "선택된 신격"
+horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="GodPreviewNameLabel" type="Label" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=312613937]
+[node name="GodPreviewNameLabel" type="Label" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/PreviewTextMargin/TextVBox" unique_id=312613937]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.90, 0.60, 1)
+theme_override_colors/font_color = Color(0.98, 0.9, 0.6, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 28
 text = "전쟁의 신"
+horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="GodPreviewStatusLabel" type="Label" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=1781979634]
+[node name="GodPreviewStatusLabel" type="Label" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/PreviewTextMargin/TextVBox" unique_id=1781979634]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.58, 0.88, 0.64, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 17
 text = "해금됨 (선택 가능)"
+horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="PreviewDivider" type="ColorRect" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=1022656282]
+[node name="PreviewDivider" type="ColorRect" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/PreviewTextMargin/TextVBox" unique_id=1022656282]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 color = Color(0.78, 0.64, 0.32, 0.35)
 
-[node name="GodPreviewTraitTitleLabel" type="Label" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=894443248]
+[node name="GodPreviewTraitTitleLabel" type="Label" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/PreviewTextMargin/TextVBox" unique_id=894443248]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.82, 0.48, 1)
@@ -483,20 +549,20 @@ theme_override_font_sizes/font_size = 20
 text = "특성 요약"
 autowrap_mode = 3
 
-[node name="GodPreviewTraitBodyLabel" type="Label" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=64768171]
+[node name="GodPreviewTraitBodyLabel" type="Label" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/PreviewTextMargin/TextVBox" unique_id=64768171]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.88, 0.90, 0.95, 1)
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.9, 0.95, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 18
 text = "신격 특성 설명이 여기에 표시됩니다."
 autowrap_mode = 3
 
-[node name="GodPreviewPowerLabel" type="Label" parent="SplitRow/GodPreviewPanel/PreviewVBoxMargin/PreviewVBox" unique_id=1222754357]
+[node name="GodPreviewPowerLabel" type="Label" parent="SplitRowMargin/SplitRow/GodPreviewPanel/PreviewScrollContainer/PreviewVBox/PreviewTextMargin/TextVBox" unique_id=1222754357]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.80, 0.58, 1)
+theme_override_colors/font_color = Color(0.88, 0.8, 0.58, 1)
 theme_override_fonts/font = ExtResource("5_font_kr")
 theme_override_font_sizes/font_size = 17
 text = "시작 권능: -"

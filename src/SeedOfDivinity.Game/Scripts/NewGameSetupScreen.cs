@@ -164,6 +164,7 @@ public partial class NewGameSetupScreen : Control
     private ScrollContainer? _godScrollContainer;
     private GridContainer? _godCardsGrid;
     private TextureRect? _godEmblemBand;
+    private TextureRect? _godPreviewBgArt;
     private Panel? _godEmblemBack;
     private Gradient? _godPreviewEmblemGradient;
     private StyleBoxFlat? _godPreviewEmblemRing;
@@ -189,6 +190,7 @@ public partial class NewGameSetupScreen : Control
     private ScrollContainer? _speciesScrollContainer;
     private GridContainer? _speciesCardsGrid;
     private TextureRect? _speciesEmblemBand;
+    private TextureRect? _speciesPreviewBgArt;
     private Panel? _speciesEmblemBack;
     private Gradient? _speciesPreviewEmblemGradient;
     private StyleBoxFlat? _speciesPreviewEmblemRing;
@@ -313,6 +315,7 @@ public partial class NewGameSetupScreen : Control
         _godCardsGrid = divScope.GetNodeOrNull<GridContainer>("%GodCardsGrid");
 
         _godEmblemBand = divScope.GetNodeOrNull<TextureRect>("%GodEmblemBand");
+        _godPreviewBgArt = divScope.GetNodeOrNull<TextureRect>("%GodPreviewBgArt");
         _godEmblemBack = divScope.GetNodeOrNull<Panel>("%GodEmblemBack");
         _godPreviewIconRect = divScope.GetNodeOrNull<TextureRect>("%GodPreviewIconRect");
         _godPreviewIconLabel = divScope.GetNodeOrNull<Label>("%GodPreviewIconLabel");
@@ -338,6 +341,7 @@ public partial class NewGameSetupScreen : Control
         _speciesCardsGrid = spScope.GetNodeOrNull<GridContainer>("%SpeciesCardsGrid");
 
         _speciesEmblemBand = spScope.GetNodeOrNull<TextureRect>("%SpeciesEmblemBand");
+        _speciesPreviewBgArt = spScope.GetNodeOrNull<TextureRect>("%SpeciesPreviewBgArt");
         _speciesEmblemBack = spScope.GetNodeOrNull<Panel>("%SpeciesEmblemBack");
         _speciesPreviewIconRect = spScope.GetNodeOrNull<TextureRect>("%SpeciesPreviewIconRect");
         _speciesPreviewIconLabel = spScope.GetNodeOrNull<Label>("%SpeciesPreviewIconLabel");
@@ -914,7 +918,9 @@ public partial class NewGameSetupScreen : Control
             GetCardIconSymbol(previewGod.IconSymbol, previewGod.IsUnlocked, previewGod.Visibility),
             GetGodAccentColor(previewGod),
             previewGod.IsUnlocked,
-            hidePreviewGodArt ? null : LoadCachedTexture($"res://Assets/Images/Gods/icon_{previewGod.Id}.png"));
+            hidePreviewGodArt ? null : LoadCachedTexture($"res://Assets/Images/Gods/icon_{previewGod.Id}.png"),
+            _godPreviewBgArt,
+            hidePreviewGodArt ? null : LoadCachedTexture($"res://Assets/Images/Gods/card_{previewGod.Id}.png"));
 
         ApplyLabelTextAndFont(_godPreviewNameLabel, previewGod.GetDisplayName(_currentLanguage), displayFont);
         ApplyLabelTextAndFont(_godPreviewStatusLabel, previewGod.GetUnlockConditionText(_currentLanguage), bodyFont);
@@ -1026,7 +1032,9 @@ public partial class NewGameSetupScreen : Control
             GetCardIconSymbol(previewSpecies.IconSymbol, previewSpecies.IsUnlocked, previewSpecies.Visibility),
             GetSpeciesAccentColor(previewSpecies),
             previewSpecies.IsUnlocked,
-            hidePreviewSpeciesArt ? null : LoadCachedTexture($"res://Assets/Images/Species/icon_{previewSpeciesKey}.png"));
+            hidePreviewSpeciesArt ? null : LoadCachedTexture($"res://Assets/Images/Species/icon_{previewSpeciesKey}.png"),
+            _speciesPreviewBgArt,
+            hidePreviewSpeciesArt ? null : LoadCachedTexture($"res://Assets/Images/Species/card_{previewSpeciesKey}.png"));
 
         ApplyLabelTextAndFont(_speciesPreviewNameLabel, previewSpecies.GetDisplayName(_currentLanguage), displayFont);
         ApplyLabelTextAndFont(_speciesPreviewStatusLabel, previewSpecies.GetUnlockConditionText(_currentLanguage), bodyFont);
@@ -1527,10 +1535,19 @@ public partial class NewGameSetupScreen : Control
         string iconSymbol,
         Color accent,
         bool isUnlocked,
-        Texture2D? iconTexture = null)
+        Texture2D? iconTexture = null,
+        TextureRect? bgArtRect = null,
+        Texture2D? bgArtTexture = null)
     {
         float strength = isUnlocked ? 1.0f : 0.45f;
         bool useImage = iconTexture != null && iconRect != null;
+
+        if (bgArtRect != null)
+        {
+            bgArtRect.Visible = bgArtTexture != null;
+            bgArtRect.Texture = bgArtTexture;
+            bgArtRect.Modulate = isUnlocked ? Colors.White : new Color(0.40f, 0.40f, 0.44f, 1.0f);
+        }
 
         if (iconRect != null)
         {
